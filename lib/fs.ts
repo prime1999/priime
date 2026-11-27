@@ -47,10 +47,10 @@ export const PICTURES: Picture[] = [
   { src: site.avatar, title: "profile.jpg", caption: `${site.name}, on the lock screen.` },
 ];
 
-export const TESTIMONIAL_PICTURES: Picture[] = site.testimonials.map((t) => ({
+export const TESTIMONIAL_PICTURES: Picture[] = site.testimonials.map((t, i) => ({
   src: t.image,
-  title: t.name,
-  caption: `${t.role}. ${t.quote}`,
+  title: t.name || `Testimonial ${i + 1}`,
+  caption: [t.role, t.quote].filter(Boolean).join(". ") || undefined,
 }));
 
 /** `posts` comes from /api/writing, so new posts show up as files automatically. */
@@ -102,9 +102,9 @@ export function buildFs(extra: { posts?: PostSummary[] } = {}): FsFolder {
 
   const testimonials: FsFile[] = site.testimonials.map((t, i) => ({
     type: "file",
-    name: `${t.name}.jpg`,
+    name: `${t.name || `Testimonial ${i + 1}`}.jpg`,
     kind: "image",
-    label: t.role,
+    label: t.role || "Testimonial",
     thumb: t.image,
     action: { type: "app", app: "photos", params: { set: "testimonials", index: i } },
   }));

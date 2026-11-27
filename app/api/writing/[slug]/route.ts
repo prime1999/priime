@@ -6,7 +6,7 @@ export async function GET(
   ctx: { params: Promise<{ slug: string }> },
 ) {
   const { slug } = await ctx.params;
-  const post = getPost(slug);
+  const post = await getPost(slug);
   return post
     ? NextResponse.json({ post })
     : NextResponse.json({ error: "not_found" }, { status: 404 });

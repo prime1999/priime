@@ -25,7 +25,7 @@ export default function Desktop() {
     <SettingsProvider>
       <OSProvider>
         <PlayerProvider>
-          <TooltipProvider delayDuration={250}>
+          <TooltipProvider delay={250}>
             <Shell />
           </TooltipProvider>
         </PlayerProvider>

@@ -32,12 +32,12 @@ export default function MobileWindow({
     <Sheet
       open={active && !win.minimized}
       modal={false}
+      disablePointerDismissal
       onOpenChange={(open) => !open && minimizeApp(win.id)}
     >
       <SheetContent
         side="bottom"
-        onInteractOutside={(e) => e.preventDefault()}
-        onOpenAutoFocus={(e) => e.preventDefault()}
+        initialFocus={false}
         // Position and height are inline on purpose: newer shadcn Sheets style the bottom side with
         // data-attribute classes (h-auto, bottom-0) that beat normal classes, which made each app
         // as tall as its own content. Inline styles win over every version.

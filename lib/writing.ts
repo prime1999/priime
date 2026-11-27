@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { cacheLife } from "next/cache";
 
 /**
  * Posts are Markdown files in /content/writing. Each starts with a small header:
@@ -68,7 +69,10 @@ function load(file: string): Post | null {
 }
 
 /** Published posts, newest first. Posts dated in the future are hidden until their day. */
-export function getAllPosts(): Post[] {
+export async function getAllPosts(): Promise<Post[]> {
+  "use cache";
+  cacheLife({ revalidate: 600 });
+
   let files: string[] = [];
   try {
     files = fs.readdirSync(DIR).filter((f) => f.endsWith(".md"));
@@ -82,8 +86,8 @@ export function getAllPosts(): Post[] {
     .sort((a, b) => b.date.localeCompare(a.date));
 }
 
-export function getPost(slug: string): Post | null {
-  return getAllPosts().find((p) => p.slug === slug) ?? null;
+export async function getPost(slug: string): Promise<Post | null> {
+  return (await getAllPosts()).find((p) => p.slug === slug) ?? null;
 }
 
 export function toSummary(post: Post): PostSummary {

@@ -6,14 +6,12 @@ import SiteShell from "@/components/site/SiteShell";
 import { site } from "@/data/site";
 import { formatPostDate, getAllPosts, getPost } from "@/lib/writing";
 
-export const revalidate = 600;
-
-export function generateStaticParams() {
-  return getAllPosts().map((p) => ({ slug: p.slug }));
+export async function generateStaticParams() {
+  return (await getAllPosts()).map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
-  const post = getPost((await params).slug);
+  const post = await getPost((await params).slug);
   if (!post) return {};
   const url = `${site.url}/writing/${post.slug}`;
   return {
@@ -26,7 +24,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 }
 
 export default async function PostPage({ params }: { params: Promise<{ slug: string }> }) {
-  const post = getPost((await params).slug);
+  const post = await getPost((await params).slug);
   if (!post) notFound();
 
   return (

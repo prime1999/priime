@@ -1,12 +1,10 @@
 import { site } from "@/data/site";
 import { getAllPosts } from "@/lib/writing";
 
-export const revalidate = 600;
-
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-export function GET() {
-  const items = getAllPosts()
+export async function GET() {
+  const items = (await getAllPosts())
     .slice(0, 30)
     .map(
       (p) => `<item><title>${esc(p.title)}</title><link>${site.url}/writing/${p.slug}</link><guid isPermaLink="true">${site.url}/writing/${p.slug}</guid><pubDate>${new Date(`${p.date}T09:00:00Z`).toUTCString()}</pubDate><description>${esc(p.summary)}</description></item>`,

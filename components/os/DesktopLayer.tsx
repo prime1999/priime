@@ -96,12 +96,15 @@ export default function DesktopLayer() {
 
   return (
     <ContextMenu>
-      <ContextMenuTrigger asChild>
-        <div
+      <ContextMenuTrigger
+        render={
+          <div
           ref={root}
           onPointerDown={() => setSelected(null)}
           className="absolute inset-x-0 top-0 bottom-[52px] z-10"
-        >
+          />
+        }
+      >
           <nav
             aria-label="Desktop"
             className="grid h-full grid-cols-4 content-start gap-y-2 overflow-y-auto p-2 pt-12 md:flex md:flex-col md:flex-wrap md:content-start md:gap-0.5 md:overflow-visible md:pt-2"
@@ -119,7 +122,6 @@ export default function DesktopLayer() {
 
           {settings.widgets && <Widgets />}
           <MobileStatus />
-        </div>
       </ContextMenuTrigger>
 
       <ContextMenuContent className="w-56 border-white/15 bg-[#0c1b21]/70 text-fog backdrop-blur-2xl">

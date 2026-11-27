@@ -55,10 +55,10 @@ export type SocialId =
 
 export interface Testimonial {
   id: string;
-  name: string;
-  role: string;
+  name?: string;
+  role?: string;
   /** The words, used for the caption, search and the voice assistant. */
-  quote: string;
+  quote?: string;
   /** The picture shown in the Photos viewer (a screenshot, a card, anything). */
   image: string;
 }
@@ -318,10 +318,10 @@ export const site = {
       color: "#d81b60",
       links: [
         {
-          label: "https://github.com/prime1999/sendMail",
+          label: "Live Demo",
           href: "https://send-mail-pink.vercel.app/",
         },
-        { label: "Source", href: "https://github.com/your-handle" },
+        { label: "Source", href: "https://github.com/prime1999/sendMail" },
       ],
     },
     {
@@ -329,13 +329,16 @@ export const site = {
       name: "Virel",
       type: "Chat app",
       year: "2026",
-      status: "In-production",
+      status: "In progress",
       summary: "Create a sales assistant to handle sales and payment",
       details:
-        "Virel helps enterpreneurs to create a sales assistant that can handle sales and payment. It allows users to set up a virtual assistant that can interact with customers, create shops, process orders, and manage payments, providing a seamless sales experience.",
+        "Virel helps enterpreneurs to create a sales assistant that can handle sales and payment. It allows users to set up a virtual assistant that can interact with customers, create shops, process orders, and manage payments, providing a seamless sales experience. (Not yet fully in production)",
       stack: ["Nextjs", "Supabase", "WebSockets"],
       color: "#1db954",
-      links: [{ label: "Live site", href: "https://example.com" }],
+      links: [
+        { label: "Live site", href: "https://example.com" },
+        { label: "Source", href: "https://github.com/prime1999/virelPay" },
+      ],
     },
     {
       id: "route-mcp",
@@ -379,51 +382,51 @@ export const site = {
         },
       ],
     },
-    {
-      id: "crelopay",
-      name: "Crelopay",
-      type: "Website",
-      year: "2026",
-      status: "Live",
-      summary:
-        "An online platform for users to recieve payments simlessly using crypto wallets.",
-      details:
-        "Create your service or product and recieve payments from your customers using crypto wallets. Crelopay give users a payment link to receive money for there services and also gives the payers an evidence of payment.",
-      stack: ["Nextjs", "Solidity"],
-      color: "#4a1d96",
-      links: [
-        {
-          label: "Live Demo",
-          href: "https://crelo-pay.vercel.app/",
-        },
-        {
-          label: "GitHub",
-          href: "https://github.com/prime1999/CreloPay",
-        },
-      ],
-    },
-    {
-      id: "cinder",
-      name: "Cinder",
-      type: "Website",
-      year: "2026",
-      status: "Live",
-      summary: "An online crypto ticketing platform for events and concerts.",
-      details:
-        "Create your event and sell tickets to your customers using crypto wallets. Cinder takes care of the sales, payers come to the platform and search for the event, buy ticket and get a NFT in there wallet and also get there ticket barcode for scan through at the event gate",
-      stack: ["Nextjs", "Solidity"],
-      color: "#1db954",
-      links: [
-        {
-          label: "GitHub",
-          href: "https://github.com/prime1999/Cinder",
-        },
-        {
-          label: "Live Demo",
-          href: "https://cinder-three.vercel.app/",
-        },
-      ],
-    },
+    // {
+    //   id: "crelopay",
+    //   name: "Crelopay",
+    //   type: "Website",
+    //   year: "2026",
+    //   status: "Live",
+    //   summary:
+    //     "An online platform for users to recieve payments simlessly using crypto wallets.",
+    //   details:
+    //     "Create your service or product and recieve payments from your customers using crypto wallets. Crelopay give users a payment link to receive money for there services and also gives the payers an evidence of payment.",
+    //   stack: ["Nextjs", "Solidity"],
+    //   color: "#4a1d96",
+    //   links: [
+    //     {
+    //       label: "Live Demo",
+    //       href: "https://crelo-pay.vercel.app/",
+    //     },
+    //     {
+    //       label: "GitHub",
+    //       href: "https://github.com/prime1999/CreloPay",
+    //     },
+    //   ],
+    // },
+    // {
+    //   id: "cinder",
+    //   name: "Cinder",
+    //   type: "Website",
+    //   year: "2026",
+    //   status: "Live",
+    //   summary: "An online crypto ticketing platform for events and concerts.",
+    //   details:
+    //     "Create your event and sell tickets to your customers using crypto wallets. Cinder takes care of the sales, payers come to the platform and search for the event, buy ticket and get a NFT in there wallet and also get there ticket barcode for scan through at the event gate",
+    //   stack: ["Nextjs", "Solidity"],
+    //   color: "#1db954",
+    //   links: [
+    //     {
+    //       label: "GitHub",
+    //       href: "https://github.com/prime1999/Cinder",
+    //     },
+    //     {
+    //       label: "Live Demo",
+    //       href: "https://cinder-three.vercel.app/",
+    //     },
+    //   ],
+    // },
   ] as Project[],
 
   /* ── Podcasts: add as many shows as you like. Episodes load from each RSS feed. ── */
@@ -486,43 +489,32 @@ export const site = {
     // PLACEHOLDER: replace the images in /public/testimonials (screenshots work great)
     {
       id: "t1",
-      name: "Amara Okafor",
-      role: "Founder, Ledgerline",
-      quote:
-        "priime turned a messy spreadsheet idea into a system my whole team uses every day. Calm, clear and fast, with no surprises on delivery.",
-      image: "/testimonials/testimonial-1.jpg",
+      image: "/testimonials/testimonial-1.jpeg",
     },
     {
       id: "t2",
-      name: "Daniel Mensah",
-      role: "CTO, Signal Desk",
-      quote:
-        "The cleanest code handover I have ever received. Everything documented, everything tested, and he answered questions at midnight.",
-      image: "/testimonials/testimonial-2.jpg",
+
+      image: "/testimonials/testimonial-2.jpeg",
     },
     {
       id: "t3",
-      name: "Sofia Reyes",
-      role: "Product Lead, Harvest",
-      quote:
-        "Great at asking the right questions before building. We cut scope in half and shipped twice as fast because of it.",
-      image: "/testimonials/testimonial-3.jpg",
+
+      image: "/testimonials/testimonial-3.jpeg",
     },
     {
       id: "t4",
-      name: "Tunde Bakare",
-      role: "Operations, Pocket Clinic",
-      quote:
-        "Our clinic bookings went from phone calls to a simple app. Patients love it and our staff finally have quiet afternoons.",
-      image: "/testimonials/testimonial-4.jpg",
+
+      image: "/testimonials/testimonial-4.jpeg",
     },
     {
       id: "t5",
-      name: "Grace Nwosu",
-      role: "Engineering Manager",
-      quote:
-        "Reliable, curious and kind to work with. I would hire priime again without a second thought.",
-      image: "/testimonials/testimonial-5.jpg",
+
+      image: "/testimonials/testimonial-5.jpeg",
+    },
+    {
+      id: "t6",
+
+      image: "/testimonials/testimonial-6.jpeg",
     },
   ] as Testimonial[],
 

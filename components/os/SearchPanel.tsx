@@ -130,11 +130,11 @@ export default function SearchPanel() {
       list.push({
         key: `testimonial-${t.id}`,
         group: "Testimonials",
-        title: t.name,
-        hint: `${t.role}. ${t.quote}`,
+        title: t.name || `Testimonial ${i + 1}`,
+        hint: [t.role, t.quote].filter(Boolean).join(". ") || "Testimonial image",
         icon: PiImagesBold,
         tile: { bg: "#3a7bd5", fg: "#eef5ff" },
-        keywords: ["testimonial", "review", "feedback", t.role],
+        keywords: ["testimonial", "review", "feedback", ...(t.role ? [t.role] : [])],
         run: () => openApp("photos", { set: "testimonials", index: i }),
       });
     });

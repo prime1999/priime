@@ -1,14 +1,25 @@
+import { Suspense } from "react";
 import SiteShell from "@/components/site/SiteShell";
 
 export const metadata = { title: "Confirm your subscription", robots: { index: false } };
 
 /** A button, not an automatic action: email scanners open links, and that must never change anything. */
-export default async function Page({ searchParams }: { searchParams: Promise<{ token?: string; done?: string; error?: string }> }) {
-  const { token, done, error } = await searchParams;
-
+export default function Page({ searchParams }: { searchParams: Promise<{ token?: string; done?: string; error?: string }> }) {
   return (
     <SiteShell>
       <h1 className="font-display text-4xl font-semibold tracking-tight">Confirm your subscription</h1>
+      <Suspense fallback={<p className="mt-4 text-fog/80">Loading...</p>}>
+        <ConfirmationAction searchParams={searchParams} />
+      </Suspense>
+    </SiteShell>
+  );
+}
+
+async function ConfirmationAction({ searchParams }: { searchParams: Promise<{ token?: string; done?: string; error?: string }> }) {
+  const { token, done, error } = await searchParams;
+
+  return (
+    <>
       {done ? (
         <p className="mt-4 text-fog/80">You're confirmed. Thank you for joining.</p>
       ) : error || !token ? (
@@ -19,6 +30,6 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ t
           <button type="submit" className="rounded-lg bg-sun px-6 py-3 text-sm font-semibold text-[#1a1300] hover:brightness-110">Confirm subscription</button>
         </form>
       )}
-    </SiteShell>
+    </>
   );
 }

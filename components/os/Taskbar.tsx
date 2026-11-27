@@ -99,18 +99,20 @@ export default function Taskbar() {
       {/* centre group */}
       <div className="flex min-w-0 flex-1 items-center gap-0.5 overflow-x-auto md:absolute md:left-1/2 md:flex-none md:-translate-x-1/2 md:gap-1 md:overflow-visible [&::-webkit-scrollbar]:hidden">
         <Tooltip>
-          <TooltipTrigger asChild>
-            <button
+          <TooltipTrigger
+            render={
+              <button
               type="button"
               aria-label="Start"
               aria-expanded={panel === "start"}
               onClick={() => togglePanel("start")}
               className={`${BTN} shrink-0 ${panel === "start" ? "bg-white/[0.09]" : "hover:bg-white/[0.07]"}`}
-            >
+              />
+            }
+          >
               <span className="grid size-[26px] place-items-center rounded-md bg-sun font-nevera text-base font-extrabold leading-none text-white">
                 P
               </span>
-            </button>
           </TooltipTrigger>
           <TooltipContent side="top" className={TIP}>
             Start
@@ -138,15 +140,17 @@ export default function Taskbar() {
 
         {/* show desktop (Windows' "Task view" slot) */}
         <Tooltip>
-          <TooltipTrigger asChild>
-            <button
+          <TooltipTrigger
+            render={
+              <button
               type="button"
               aria-label="Show desktop"
               onClick={toggleDesktop}
               className={`${BTN} text-fog/90 hover:bg-white/[0.07] max-sm:hidden`}
-            >
+              />
+            }
+          >
               <PiBrowsersBold className="size-5" />
-            </button>
           </TooltipTrigger>
           <TooltipContent side="top" className={TIP}>
             Show desktop
@@ -161,8 +165,9 @@ export default function Taskbar() {
 
           return (
             <Tooltip key={id}>
-              <TooltipTrigger asChild>
-                <button
+              <TooltipTrigger
+                render={
+                  <button
                   type="button"
                   data-taskbar-app={id}
                   aria-label={app.title}
@@ -175,7 +180,9 @@ export default function Taskbar() {
                         ? "max-[420px]:hidden"
                         : ""
                   }`}
-                >
+                  />
+                }
+              >
                   <span
                     className="tile grid size-[28px] place-items-center rounded-[7px]"
                     style={{ background: app.tile, color: app.fg }}
@@ -192,7 +199,6 @@ export default function Taskbar() {
                         : "w-0"
                     }`}
                   />
-                </button>
               </TooltipTrigger>
               <TooltipContent side="top" className={TIP}>
                 {app.title}
@@ -207,19 +213,21 @@ export default function Taskbar() {
         <MiniPlayer />
         {fs.supported && (
           <Tooltip>
-            <TooltipTrigger asChild>
-              <button
+            <TooltipTrigger
+              render={
+                <button
                 type="button"
                 aria-label={fs.active ? "Exit full screen" : "Full screen"}
                 onClick={fs.toggle}
                 className={`${BTN} hidden text-fog/90 hover:bg-white/[0.07] sm:grid`}
-              >
+                />
+              }
+            >
                 {fs.active ? (
                   <PiCornersInBold className="size-[18px]" />
                 ) : (
                   <PiCornersOutBold className="size-[18px]" />
                 )}
-              </button>
             </TooltipTrigger>
             <TooltipContent side="top" className={TIP}>
               {fs.active ? "Exit full screen (Esc)" : "Full screen"}

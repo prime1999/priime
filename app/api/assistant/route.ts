@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { site } from "@/data/site";
 import { APPS } from "@/lib/app-meta";
 import { clientIp, limited } from "@/lib/rate-limit";
-import { getAllPosts } from "@/lib/writing";
+import { getAllPosts, type Post } from "@/lib/writing";
 
 /**
  * The voice assistant's brain: Groq (OpenAI-compatible), called from the server so
@@ -19,8 +19,6 @@ const MODEL = process.env.GROQ_MODEL || "openai/gpt-oss-20b";
 const ENDPOINT = "https://api.groq.com/openai/v1/chat/completions";
 
 /* ───────────── what the assistant knows ───────────── */
-const posts = getAllPosts();
-
 const portfolio = {
   name: site.name,
   tagline: site.tagline,
@@ -46,15 +44,6 @@ const portfolio = {
     details: p.details,
     stack: p.stack,
   })),
-  writing: posts
-    .slice(0, 30)
-    .map((p) => ({
-      slug: p.slug,
-      title: p.title,
-      kind: p.type,
-      date: p.date,
-      summary: p.summary,
-    })),
   podcasts: site.podcasts.map((s) => ({
     id: s.id,
     title: s.title,
@@ -80,7 +69,6 @@ const portfolio = {
 
 const APP_IDS = APPS.map((a) => a.id);
 const PROJECT_IDS = site.projects.map((p) => p.id);
-const POST_SLUGS = posts.map((p) => p.slug);
 const SHOW_IDS = site.podcasts.map((s) => s.id);
 const ACCENT_IDS = site.accents.map((a) => a.id);
 const FOLDERS = [
@@ -108,7 +96,7 @@ const fn = (
   },
 });
 
-const tools = [
+const createTools = (postSlugs: string[]) => [
   fn(
     "open_app",
     "Open one of the apps on the desktop, for example projects, skills, contact, cv, files, terminal, writing, podcast, labs.",
@@ -133,12 +121,12 @@ const tools = [
     { index: { type: "integer" } },
     ["index"],
   ),
-  ...(POST_SLUGS.length
+  ...(postSlugs.length
     ? [
         fn(
           "open_post",
           "Open a blog post or article in the Writing app.",
-          { slug: { type: "string", enum: POST_SLUGS } },
+          { slug: { type: "string", enum: postSlugs } },
           ["slug"],
         ),
       ]
@@ -172,7 +160,7 @@ const tools = [
 ];
 
 /** Never trust the model: only pass on actions we recognise, with valid arguments. */
-function sanitize(name: string, args: Record<string, unknown> = {}) {
+function sanitize(name: string, args: Record<string, unknown> = {}, postSlugs: string[]) {
   switch (name) {
     case "open_app":
       return APP_IDS.includes(args.app as never)
@@ -193,7 +181,7 @@ function sanitize(name: string, args: Record<string, unknown> = {}) {
         : null;
     }
     case "open_post":
-      return POST_SLUGS.includes(args.slug as string)
+      return postSlugs.includes(args.slug as string)
         ? { name, args: { slug: args.slug } }
         : null;
     case "play_podcast":
@@ -220,7 +208,15 @@ function sanitize(name: string, args: Record<string, unknown> = {}) {
   }
 }
 
-function systemPrompt(open: string[]) {
+function systemPrompt(open: string[], posts: Post[]) {
+  const writing = posts.slice(0, 30).map((p) => ({
+    slug: p.slug,
+    title: p.title,
+    kind: p.type,
+    date: p.date,
+    summary: p.summary,
+  }));
+
   return `You are the voice assistant on ${site.name}'s portfolio website, which looks like a Windows desktop. You are not ${site.name}; talk about them in the third person, using the name "${site.name}".
 
 How to answer:
@@ -234,7 +230,7 @@ How to answer:
 The visitor currently has these windows open: ${open.length ? open.join(", ") : "none"}.
 
 PORTFOLIO DATA:
-${JSON.stringify(portfolio)}`;
+${JSON.stringify({ ...portfolio, writing })}`;
 }
 
 async function callGroq(key: string, body: unknown) {
@@ -294,11 +290,13 @@ export async function POST(request: Request) {
   const open = (payload.open ?? [])
     .filter((o) => typeof o === "string")
     .slice(0, 10);
+  const posts = await getAllPosts();
+  const postSlugs = posts.map((post) => post.slug);
 
   const body = {
     model: MODEL,
-    messages: [{ role: "system", content: systemPrompt(open) }, ...turns],
-    tools,
+    messages: [{ role: "system", content: systemPrompt(open, posts) }, ...turns],
+    tools: createTools(postSlugs),
     tool_choice: "auto",
     max_completion_tokens: 400,
     temperature: 0.5,
@@ -357,6 +355,7 @@ export async function POST(request: Request) {
         return sanitize(
           call.function.name,
           JSON.parse(call.function.arguments || "{}"),
+          postSlugs,
         );
       } catch {
         return null;

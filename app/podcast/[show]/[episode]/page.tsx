@@ -5,7 +5,7 @@ import SiteShell from "@/components/site/SiteShell";
 import { site } from "@/data/site";
 import { findShow, getShowFeed } from "@/lib/podcast";
 
-export const revalidate = 900;
+export const instant = false;
 
 async function load(showId: string, slug: string) {
   const show = findShow(showId);

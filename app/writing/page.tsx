@@ -1,10 +1,10 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import SiteShell from "@/components/site/SiteShell";
 import { site } from "@/data/site";
 import { formatPostDate, getAllPosts } from "@/lib/writing";
 
-export const revalidate = 600;
 export const metadata: Metadata = { title: `Writing | ${site.name}`, description: "Blog posts and articles." };
 
 const FILTERS = [
@@ -13,12 +13,12 @@ const FILTERS = [
   { id: "article", label: "Articles" },
 ];
 
-export default async function WritingPage({ searchParams }: { searchParams: Promise<{ type?: string }> }) {
+async function WritingContent({ searchParams }: { searchParams: Promise<{ type?: string }> }) {
   const { type = "all" } = await searchParams;
-  const posts = getAllPosts().filter((p) => type === "all" || p.type === type);
+  const posts = (await getAllPosts()).filter((p) => type === "all" || p.type === type);
 
   return (
-    <SiteShell>
+    <>
       <h1 className="font-display text-4xl font-semibold tracking-tight">Writing</h1>
       <p className="mt-2 text-fog/70">Blog posts and articles from {site.name}.</p>
 
@@ -52,6 +52,16 @@ export default async function WritingPage({ searchParams }: { searchParams: Prom
       <p className="mt-6 text-sm text-fog/50">
         <a href="/writing/rss.xml" className="underline underline-offset-4">RSS feed</a>
       </p>
+    </>
+  );
+}
+
+export default function WritingPage({ searchParams }: { searchParams: Promise<{ type?: string }> }) {
+  return (
+    <SiteShell>
+      <Suspense fallback={<div aria-busy="true"><h1 className="font-display text-4xl font-semibold tracking-tight">Writing</h1><p className="mt-2 text-fog/70">Loading posts...</p></div>}>
+        <WritingContent searchParams={searchParams} />
+      </Suspense>
     </SiteShell>
   );
 }
