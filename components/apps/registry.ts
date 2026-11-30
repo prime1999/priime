@@ -16,6 +16,7 @@ import Projects from "./Projects";
 import Settings from "./Settings";
 import Skills from "./Skills";
 import Terminal from "./Terminal";
+import Webinar from "./Webinar";
 import type { AppProps } from "./ui";
 
 /** Which component renders inside each window. */
@@ -36,4 +37,5 @@ export const APP_COMPONENTS: Record<AppId, ComponentType<AppProps>> = {
   labs: Labs,
   leavenote: LeaveNote,
   newsletter: NewsletterApp,
+  webinar: Webinar,
 };

@@ -104,7 +104,7 @@ export const site = {
   /* ── Identity (real) ── */
   name: "priime",
   /** Your public address. Used for links in RSS, emails and link previews. */
-  url: "https://priime.page", // EDIT
+  url: "https://priime-space.vercel.app", // EDIT
   tagline: "Software developer, turning idea into systems",
 
   /** Used on the CV page and PDF. */
@@ -166,6 +166,7 @@ export const site = {
     { app: "experience" },
     { app: "contact" },
     { app: "leavenote" },
+    { app: "webinar" },
     { app: "newsletter" },
     { app: "cv" },
     { app: "terminal" },
@@ -482,6 +483,91 @@ export const site = {
       { id: "blog", label: "Blog posts", note: "Once or twice a week" },
       { id: "articles", label: "Articles", note: "Every two weeks" },
     ],
+  },
+
+  /* ── Webinar registration (the Webinar app and the /webinar link) ──
+   *  The questionnaire is defined here. Change a label and both the form and
+   *  the server check follow. Keep the ids: they are what gets saved.
+   */
+  webinar: {
+    /** Saved with every registration, so one table can hold many events. */
+    eventId: "programming in the age of AI",
+    /** The flyer's details. These feed the confirmation email. */
+    title: "Programming in the Age of AI",
+    pageUrl: "https://priime-space.vercel.app/webinar",
+    time: "7:00 PM",
+    /** Add a zone such as "WAT" if you want it shown after the time. The flyer doesn't give one. */
+    timezone: "",
+    location: "Online \u00b7 Google Meet",
+    summary:
+      "A live 3-day webinar on what programming really is, software engineering and the future of building software.",
+    bigQuestion:
+      "What does it mean to understand programming and build software beyond simply writing code?",
+    days: [
+      { day: "Day 1", topic: "Understanding Programming" },
+      { day: "Day 2", topic: "Understanding Software as a system" },
+      { day: "Day 3", topic: "Beyond Writing Code" },
+    ],
+    quote: "The art of programming is the art of organizing complexity.",
+    /** Shown under the quote. Leave empty for an unattributed line. */
+    quoteBy:
+      "Edsger W. Dijkstra, \u201cNotes on Structured Programming\u201d (1972)",
+    name: "Programming in the Age of AI",
+    host: "Priime",
+    dates: "December 18\u201320, 2026",
+    format: "Online audio webinar",
+    price: "Free registration",
+    intro:
+      "Three days of audio sessions on how real software gets built, from first line of code to systems that hold up.",
+    levels: [
+      { id: "new", label: "I'm completely new to programming." },
+      { id: "learning", label: "I'm currently learning to code." },
+      { id: "self-taught", label: "I'm a self-taught developer." },
+      {
+        id: "student",
+        label: "I'm a computer science/software engineering student.",
+      },
+      { id: "working", label: "I'm a working software developer." },
+      { id: "other", label: "Other." },
+    ],
+    experience: [
+      { id: "not-started", label: "I haven't started yet." },
+      { id: "lt-6m", label: "Less than 6 months." },
+      { id: "6m-1y", label: "6 months \u2013 1 year." },
+      { id: "1-2y", label: "1\u20132 years." },
+      { id: "3-5y", label: "3\u20135 years." },
+      { id: "5y-plus", label: "More than 5 years." },
+    ],
+    topics: [
+      {
+        id: "problem-solving",
+        label: "Understanding programming and problem-solving.",
+      },
+      {
+        id: "real-world",
+        label: "Understanding how real-world software works.",
+      },
+      { id: "architecture", label: "Software architecture and system design." },
+      { id: "better-dev", label: "Becoming a better software developer." },
+      { id: "ai", label: "Using AI effectively as a developer." },
+    ],
+    sources: [
+      { id: "linkedin", label: "LinkedIn" },
+      { id: "x", label: "X (Twitter)" },
+      { id: "whatsapp", label: "WhatsApp" },
+      { id: "instagram", label: "Instagram" },
+      { id: "facebook", label: "Facebook" },
+      { id: "friend", label: "A friend or colleague" },
+      { id: "website", label: "Priime website" },
+      { id: "other", label: "Other" },
+    ],
+    /** Registrants are sent here after signing up. Digits only, with country code. */
+    whatsappNumber: "2347068280718",
+    /** {name} becomes the registrant's name (second word if they gave two). */
+    whatsappMessage:
+      "Hi Priime, it's {name}. I just registered for Programming in the Age of AI (December 18\u201320, 2026). Please keep me updated on WhatsApp.",
+    newsletterConsent:
+      "Receive articles, insights and resources about programming, software development and engineering. Be among the first to hear about new learning opportunities from Priime. You can unsubscribe at any time.",
   },
 
   /* ── Testimonials: the Testimonials folder in File Explorer opens them in Photos ── */

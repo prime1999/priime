@@ -28,7 +28,7 @@ export default function NewsletterForm({ compact = false }: { compact?: boolean 
       const res = await fetch("/api/newsletter/subscribe", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, topics, website: trap }),
+        body: JSON.stringify({ email, topics, hp: trap }),
       });
       const data = await res.json();
       setState(res.ok ? { kind: "done", message: data.message } : { kind: "error", message: ERRORS[data.error] ?? "Something went wrong. Please try again." });
@@ -63,7 +63,7 @@ export default function NewsletterForm({ compact = false }: { compact?: boolean 
       </fieldset>
 
       {/* a hidden field only bots fill in */}
-      <input value={trap} onChange={(e) => setTrap(e.target.value)} name="website" tabIndex={-1} autoComplete="off" aria-hidden className="absolute -left-[9999px] h-0 w-0 opacity-0" />
+      <input value={trap} onChange={(e) => setTrap(e.target.value)} name="hp_check_field" id="hp_check_field" type="text" tabIndex={-1} autoComplete="off" data-lpignore="true" data-1p-ignore aria-hidden className="absolute -left-[9999px] h-0 w-0 opacity-0" />
 
       <div className="flex flex-col gap-2 sm:flex-row">
         <input
@@ -79,7 +79,7 @@ export default function NewsletterForm({ compact = false }: { compact?: boolean 
         <button
           type="submit"
           disabled={state.kind === "sending"}
-          className="h-11 rounded-lg bg-sun px-6 text-sm font-semibold text-[#1a1300] outline-none hover:brightness-110 focus-visible:ring-2 focus-visible:ring-fog disabled:opacity-60"
+          className="btn-3d h-11 rounded-lg px-6 text-sm font-semibold disabled:opacity-60"
         >
           {state.kind === "sending" ? "Joining..." : "Join the list"}
         </button>

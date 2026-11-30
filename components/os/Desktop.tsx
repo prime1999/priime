@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
+import type { AppId } from "@/lib/app-meta";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { OSProvider, useOS } from "@/lib/os-store";
 import { SettingsProvider } from "@/lib/settings";
@@ -20,13 +21,17 @@ import OffScreen from "./OffScreen";
 import Assistant from "./Assistant";
 import { isFullscreenSupported, toggleFullscreen } from "@/lib/fullscreen";
 
-export default function Desktop() {
+/**
+ * `openApp` + `skipIntro` power shareable links such as /webinar: the visitor lands on the
+ * desktop (no boot, lock or password) with that app already open.
+ */
+export default function Desktop({ openApp, skipIntro = false }: { openApp?: AppId; skipIntro?: boolean } = {}) {
   return (
     <SettingsProvider>
-      <OSProvider>
+      <OSProvider initialPhase={skipIntro ? "desktop" : "boot"}>
         <PlayerProvider>
           <TooltipProvider delay={250}>
-            <Shell />
+            <Shell openOnArrival={openApp} />
           </TooltipProvider>
         </PlayerProvider>
       </OSProvider>
@@ -34,8 +39,15 @@ export default function Desktop() {
   );
 }
 
-function Shell() {
-  const { phase, openSearch, closePanel, panel, togglePanel } = useOS();
+function Shell({ openOnArrival }: { openOnArrival?: AppId }) {
+  const { phase, openSearch, closePanel, panel, togglePanel, openApp } = useOS();
+  const arrived = useRef(false);
+
+  useEffect(() => {
+    if (!openOnArrival || arrived.current || phase !== "desktop") return;
+    arrived.current = true;
+    openApp(openOnArrival);
+  }, [openOnArrival, phase, openApp]);
   const showDesktop = phase === "desktop" || phase === "unlocking";
   const showLock = phase === "lock" || phase === "unlocking";
 

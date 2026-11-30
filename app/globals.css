@@ -235,3 +235,119 @@
     animation: none;
   }
 }
+
+/*
+ * 3D BUTTONS. A gradient face sitting on a solid "lip" that squashes when pressed.
+ *   .btn-3d           the default: built from the accent colour (--sun), so it follows Settings
+ *   .btn-3d--glass    translucent, for secondary actions on dark glass
+ *   .btn-3d--danger   persimmon
+ *   .btn-3d--white    white, for the podcast play button
+ *   .btn-3d--paper    for the Notepad
+ *   .btn-3d--ink      dark, for the printable CV page
+ *   .btn-3d--sm       a thinner lip for small and round buttons
+ * Written outside any @layer on purpose: unlayered rules beat Tailwind utilities,
+ * so hover:bg-* or ring-* classes can't flatten the effect. It sets no position,
+ * padding or size, so layout classes keep working.
+ */
+.btn-3d {
+  --b-top: color-mix(in oklab, var(--sun) 70%, white);
+  --b-mid: var(--sun);
+  --b-bottom: color-mix(in oklab, var(--sun) 80%, black);
+  --b-edge: color-mix(in oklab, var(--sun) 42%, black);
+  --b-ink: #1a1300;
+  --b-shine: rgb(255 255 255 / 0.55);
+  --b-lift: 3px;
+  color: var(--b-ink);
+  border: 1px solid color-mix(in oklab, var(--b-edge) 65%, transparent);
+  background-image: linear-gradient(
+    180deg,
+    var(--b-top) 0%,
+    var(--b-mid) 50%,
+    var(--b-bottom) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 var(--b-shine),
+    inset 0 -2px 3px rgb(0 0 0 / 0.16),
+    0 var(--b-lift) 0 var(--b-edge),
+    0 calc(var(--b-lift) + 3px) 10px rgb(0 0 0 / 0.35);
+  text-shadow: 0 1px 0 rgb(255 255 255 / 0.25);
+  transform: translateY(0);
+  transition:
+    transform 110ms ease,
+    box-shadow 110ms ease,
+    filter 110ms ease;
+}
+.btn-3d:hover:not(:disabled):not([aria-disabled="true"]) {
+  --b-lift: 4px;
+  transform: translateY(-1px);
+  filter: brightness(1.07) saturate(1.05);
+}
+.btn-3d:active:not(:disabled):not([aria-disabled="true"]) {
+  --b-lift: 1px;
+  transform: translateY(2px);
+  filter: brightness(0.96);
+  box-shadow:
+    inset 0 2px 4px rgb(0 0 0 / 0.25),
+    0 var(--b-lift) 0 var(--b-edge),
+    0 2px 4px rgb(0 0 0 / 0.3);
+}
+.btn-3d:disabled,
+.btn-3d[aria-disabled="true"] {
+  --b-lift: 1px;
+  transform: none;
+  filter: saturate(0.55);
+  cursor: not-allowed;
+}
+.btn-3d:focus-visible {
+  outline: 2px solid var(--color-fog);
+  outline-offset: 3px;
+}
+.btn-3d--sm {
+  --b-lift: 2px;
+}
+.btn-3d--glass {
+  --b-top: rgb(255 255 255 / 0.22);
+  --b-mid: rgb(255 255 255 / 0.1);
+  --b-bottom: rgb(255 255 255 / 0.04);
+  --b-edge: rgb(0 0 0 / 0.55);
+  --b-ink: var(--color-fog);
+  --b-shine: rgb(255 255 255 / 0.28);
+  border-color: rgb(255 255 255 / 0.16);
+  text-shadow: none;
+}
+.btn-3d--danger {
+  --b-top: #ff9b7e;
+  --b-mid: #ef6b45;
+  --b-bottom: #c4482a;
+  --b-edge: #7d2a14;
+  --b-ink: #fff4ef;
+  text-shadow: 0 1px 0 rgb(0 0 0 / 0.25);
+}
+.btn-3d--white {
+  --b-top: #ffffff;
+  --b-mid: #f0f0f0;
+  --b-bottom: #cdcdcd;
+  --b-edge: #7d7d7d;
+  --b-ink: #000;
+}
+.btn-3d--paper {
+  --b-top: #fff8e1;
+  --b-mid: #f1e5bd;
+  --b-bottom: #dcc98f;
+  --b-edge: #9c8647;
+  --b-ink: #3a3322;
+}
+.btn-3d--ink {
+  --b-top: #555;
+  --b-mid: #2e2e2e;
+  --b-bottom: #161616;
+  --b-edge: #000;
+  --b-ink: #fff;
+  --b-shine: rgb(255 255 255 / 0.3);
+  text-shadow: 0 1px 0 rgb(0 0 0 / 0.5);
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn-3d {
+    transition: none;
+  }
+}

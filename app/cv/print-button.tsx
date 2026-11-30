@@ -5,7 +5,7 @@ export default function PrintButton() {
     <button
       type="button"
       onClick={() => window.print()}
-      className="rounded-md bg-neutral-900 px-4 py-2 text-sm font-medium text-white hover:bg-neutral-700 print:hidden"
+      className="btn-3d btn-3d--ink rounded-md px-4 py-2 text-sm font-medium print:hidden"
     >
       Print or save as PDF
     </button>

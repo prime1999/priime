@@ -59,7 +59,7 @@ export default function FullscreenExit() {
               type="button"
               onClick={() => void exitFullscreen()}
               aria-label="Exit full screen"
-              className="grid size-8 place-items-center rounded-full bg-white/10 outline-none transition-colors hover:bg-[#c42b1c] focus-visible:ring-2 focus-visible:ring-sun"
+              className="btn-3d btn-3d--danger btn-3d--sm grid size-8 place-items-center rounded-full"
             >
               <PiXBold className="size-4" />
             </button>
@@ -72,7 +72,7 @@ export default function FullscreenExit() {
           type="button"
           onClick={() => void exitFullscreen()}
           aria-label="Exit full screen"
-          className="mica fixed right-3 top-3 z-[95] grid size-9 place-items-center rounded-full opacity-70"
+          className="btn-3d btn-3d--glass btn-3d--sm fixed right-3 top-3 z-[95] grid size-9 place-items-center rounded-full opacity-80"
         >
           <PiXBold className="size-4" />
         </button>

@@ -200,9 +200,9 @@ interface OSContext {
 
 const Ctx = createContext<OSContext | null>(null);
 
-export function OSProvider({ children }: { children: ReactNode }) {
+export function OSProvider({ children, initialPhase = "boot" }: { children: ReactNode; initialPhase?: Phase }) {
   const [state, dispatch] = useReducer(reducer, undefined, initialState);
-  const [phase, setPhase] = useState<Phase>("boot");
+  const [phase, setPhase] = useState<Phase>(initialPhase);
   const [panel, setPanel] = useState<Panel>(null);
   const [query, setQuery] = useState("");
 

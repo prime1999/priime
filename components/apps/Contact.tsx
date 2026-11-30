@@ -51,7 +51,7 @@ export default function Contact() {
           <button
             type="button"
             onClick={copy}
-            className="flex w-full items-center justify-between gap-2 rounded-md border border-white/12 px-3 py-2 text-left text-sm outline-none transition-colors hover:bg-white/[0.07] focus-visible:ring-2 focus-visible:ring-sun"
+            className="btn-3d btn-3d--glass btn-3d--sm flex w-full items-center justify-between gap-2 rounded-md px-3 py-2 text-left text-sm"
           >
             <span className="truncate">{site.email}</span>
             {copied ? <PiCheckBold className="size-4 shrink-0 text-sun" /> : <PiCopyBold className="size-4 shrink-0 text-fog/55" />}

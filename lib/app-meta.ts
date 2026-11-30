@@ -10,6 +10,7 @@ import {
   PiImagesDuotone,
   PiGaugeDuotone,
   PiGearSixDuotone,
+  PiHeadphonesDuotone,
   PiMicrophoneStageDuotone,
   PiNewspaperDuotone,
   PiNotePencilDuotone,
@@ -34,7 +35,8 @@ export type AppId =
   | "podcast"
   | "labs"
   | "leavenote"
-  | "newsletter";
+  | "newsletter"
+  | "webinar";
 
 /** Height of the taskbar in px. Windows never go underneath it. */
 export const TASKBAR_H = 52;
@@ -229,6 +231,17 @@ export const APPS: AppMeta[] = [
     w: 560,
     h: 520,
     keywords: ["subscribe", "email", "mail", "weekly", "join"],
+  },
+  {
+    id: "webinar",
+    title: "Webinar",
+    file: "Programming in the Age of AI",
+    icon: PiHeadphonesDuotone,
+    tile: "#4f46e5",
+    fg: "#eef0ff",
+    w: 700,
+    h: 680,
+    keywords: ["register", "registration", "event", "audio", "build behind the code", "free", "december"],
   },
   {
     id: "cv",

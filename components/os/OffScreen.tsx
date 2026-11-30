@@ -28,7 +28,7 @@ export default function OffScreen({ mode }: { mode: "sleep" | "off" }) {
           onClick={restart}
           className="flex flex-col items-center gap-4 rounded-2xl p-6 text-white/70 outline-none transition-colors hover:text-white focus-visible:ring-2 focus-visible:ring-sun"
         >
-          <span className="grid size-16 place-items-center rounded-full border border-white/25">
+          <span className="btn-3d btn-3d--glass grid size-16 place-items-center rounded-full">
             <PiPowerBold className="size-7" />
           </span>
           <span className="text-sm">Press to turn on</span>

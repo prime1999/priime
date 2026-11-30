@@ -57,7 +57,7 @@ export function Widgets() {
           <button
             type="button"
             onClick={() => openApp("contact")}
-            className="rounded-lg border border-white/15 px-3.5 py-2 text-[13px] font-medium outline-none transition-colors hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-sun"
+            className="btn-3d btn-3d--glass btn-3d--sm rounded-lg px-3.5 py-2 text-[13px] font-medium"
           >
             Contact
           </button>
@@ -102,7 +102,7 @@ export function MobileStatus() {
           <button
             type="button"
             onClick={() => openApp("contact")}
-            className="rounded-lg border border-white/15 px-3 py-1.5 text-[13px] font-medium"
+            className="btn-3d btn-3d--glass btn-3d--sm rounded-lg px-3 py-1.5 text-[13px] font-medium"
           >
             Contact
           </button>

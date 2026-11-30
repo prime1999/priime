@@ -8,9 +8,9 @@ export interface AppProps {
 
 export const btn = {
   primary:
-    "inline-flex items-center justify-center gap-2 rounded-lg bg-sun px-4 py-2 text-sm font-semibold text-[#1a1300] outline-none transition-[filter] hover:brightness-110 focus-visible:ring-2 focus-visible:ring-fog",
+    "btn-3d inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold",
   ghost:
-    "inline-flex items-center justify-center gap-2 rounded-lg border border-white/15 px-4 py-2 text-sm font-medium outline-none transition-colors hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-sun",
+    "btn-3d btn-3d--glass inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium",
 };
 
 export function DownloadCv({ className = btn.primary, label = "Download CV" }: { className?: string; label?: string }) {

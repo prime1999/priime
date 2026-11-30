@@ -20,7 +20,7 @@ Your browser opens a TCP connection, then agrees on encryption with TLS. This co
 
 ```http
 GET /writing HTTP/1.1
-Host: priime.page
+Host: priime-space.vercel.app
 Accept: text/html
 ```
 

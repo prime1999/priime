@@ -150,7 +150,7 @@ export default function LockScreen() {
     }) ?? "";
 
   const power =
-    "grid size-[60px] place-items-center rounded-full border border-white/15 bg-white/10 outline-none backdrop-blur-xl transition-colors hover:bg-white/20 focus-visible:ring-2 focus-visible:ring-sun";
+    "btn-3d btn-3d--glass grid size-[60px] place-items-center rounded-full backdrop-blur-xl";
 
   return (
     <div
@@ -228,7 +228,7 @@ export default function LockScreen() {
           <button
             type="button"
             onClick={() => setView("lock")}
-            className="absolute left-5 top-5 flex items-center gap-2 rounded-full border border-white/15 bg-white/10 py-2 pl-3 pr-5 text-sm font-medium outline-none backdrop-blur-xl hover:bg-white/20 focus-visible:ring-2 focus-visible:ring-sun"
+            className="btn-3d btn-3d--glass btn-3d--sm absolute left-5 top-5 flex items-center gap-2 rounded-full py-2 pl-3 pr-5 text-sm font-medium backdrop-blur-xl"
           >
             <PiArrowLeftBold className="size-4" /> Back
           </button>
@@ -263,7 +263,7 @@ export default function LockScreen() {
                   <button
                     type="submit"
                     aria-label="Sign in"
-                    className="grid size-9 place-items-center rounded-full bg-white/25 outline-none transition-colors hover:bg-white/40 focus-visible:ring-2 focus-visible:ring-sun"
+                    className="btn-3d btn-3d--glass btn-3d--sm grid size-9 place-items-center rounded-full"
                   >
                     <PiArrowRightBold className="size-4" />
                   </button>
@@ -279,7 +279,7 @@ export default function LockScreen() {
               <button
                 type="submit"
                 autoFocus
-                className="rounded-full bg-sun px-10 py-3 text-sm font-semibold text-[#1a1300] outline-none hover:brightness-110 focus-visible:ring-2 focus-visible:ring-white"
+                className="btn-3d rounded-full px-10 py-3 text-sm font-semibold"
               >
                 Sign in
               </button>

@@ -117,10 +117,28 @@ Both tables are locked: visitors can add notes and subscribe, and can never read
 Read your notes and subscribers in the Supabase dashboard (Table Editor). Notes have a
 `status` you can change: new, read, done, archived.
 
-Newsletter signups ask for a confirmation click if you set `RESEND_API_KEY` and
-`NEWSLETTER_FROM` (https://resend.com, verify your sending domain). Without them,
+Newsletter signups ask for a confirmation click if you set `GMAIL_USER` and
+`GMAIL_APP_PASSWORD` (a Google App Password; see `.env.example`). Without them,
 signups are accepted straight away. To send an issue, export confirmed subscribers from
 Supabase and use your email service, or connect one later.
+
+## 2f. Webinar registration (/webinar)
+
+Share `https://your-site/webinar`. It opens the desktop with the **Webinar** window
+already open (no boot, lock screen or password), and the same window is on the desktop and in
+Start. The questions, options and dates are in `site.webinar` in `data/site.ts`.
+
+1. Run the new `webinar_registrations` block in `supabase/schema.sql` (SQL Editor).
+2. Answers are saved there; registering twice with the same email updates the answers.
+3. Newsletter consent is **not** stored with the registration. It goes to `subscribers`,
+   with the usual confirmation email. Event emails go to every registrant either way
+   (needs `GMAIL_USER` and `GMAIL_APP_PASSWORD`).
+
+## 2g. 3D buttons
+
+`.btn-3d` in `app/globals.css`, with variants `--glass`, `--danger`, `--white`, `--paper`, `--ink`
+and `--sm`. The default follows the accent colour from Settings. `btn.primary` / `btn.ghost`
+in `components/apps/ui.tsx` and the shadcn `Button` already use it. Add the class to any new button.
 
 ## 3. Images
 

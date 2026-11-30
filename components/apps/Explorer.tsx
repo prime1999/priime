@@ -152,8 +152,8 @@ export default function Explorer({ params }: AppProps) {
     else if (e.key === "Escape") setMenu(null);
   };
 
-  const navBtn = "grid size-8 place-items-center rounded-md outline-none transition-colors hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-sun disabled:opacity-30 disabled:hover:bg-transparent";
-  const cmd = "flex h-9 items-center gap-2 rounded-md px-3 text-[13.5px] outline-none transition-colors hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-sun disabled:opacity-35 disabled:hover:bg-transparent";
+  const navBtn = "btn-3d btn-3d--glass btn-3d--sm grid size-8 place-items-center rounded-md disabled:opacity-40";
+  const cmd = "btn-3d btn-3d--glass btn-3d--sm flex h-9 items-center gap-2 rounded-md px-3 text-[13.5px] disabled:opacity-45";
   const menuBox = "absolute left-0 top-10 z-30 min-w-40 rounded-lg border border-white/15 bg-[#0c1b21]/90 p-1 text-[13.5px] shadow-xl backdrop-blur-xl";
   const menuItem = (active: boolean) => `flex w-full items-center justify-between gap-6 rounded-md px-3 py-2 text-left hover:bg-white/10 ${active ? "font-semibold" : ""}`;
 

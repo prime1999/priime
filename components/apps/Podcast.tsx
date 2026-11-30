@@ -274,12 +274,12 @@ export default function Podcast({ params }: AppProps) {
                 {playingHere ? <PiPauseFill className="size-7" /> : <PiPlayFill className="size-7" />}
               </button>
               {show.spotifyUrl && (
-                <a href={show.spotifyUrl} target="_blank" rel="noopener noreferrer" className="rounded-full border border-white/30 px-4 py-1.5 text-sm font-bold outline-none hover:border-white focus-visible:ring-2 focus-visible:ring-white">
+                <a href={show.spotifyUrl} target="_blank" rel="noopener noreferrer" className="btn-3d btn-3d--glass btn-3d--sm rounded-full px-4 py-1.5 text-sm font-bold">
                   Listen on Spotify
                 </a>
               )}
               {show.appleUrl && (
-                <a href={show.appleUrl} target="_blank" rel="noopener noreferrer" className="rounded-full border border-white/30 px-4 py-1.5 text-sm font-bold outline-none hover:border-white focus-visible:ring-2 focus-visible:ring-white">
+                <a href={show.appleUrl} target="_blank" rel="noopener noreferrer" className="btn-3d btn-3d--glass btn-3d--sm rounded-full px-4 py-1.5 text-sm font-bold">
                   Apple Podcasts
                 </a>
               )}
@@ -436,7 +436,7 @@ export default function Podcast({ params }: AppProps) {
           <div className="flex items-center gap-4">
             <button type="button" aria-label="Back 15 seconds" onClick={() => player.skip(-15)} disabled={!cur} className="text-[#b3b3b3] outline-none hover:text-white focus-visible:text-white disabled:opacity-40"><PiArrowCounterClockwiseBold className="size-5" /></button>
             <button type="button" aria-label="Previous" onClick={player.prev} disabled={!cur} className="text-[#b3b3b3] outline-none hover:text-white focus-visible:text-white disabled:opacity-40"><PiSkipBackFill className="size-5" /></button>
-            <button type="button" aria-label={player.playing ? "Pause" : "Play"} onClick={player.toggle} disabled={!cur} className="grid size-9 place-items-center rounded-full bg-white text-black outline-none transition-transform hover:scale-105 focus-visible:ring-2 focus-visible:ring-white disabled:opacity-40">
+            <button type="button" aria-label={player.playing ? "Pause" : "Play"} onClick={player.toggle} disabled={!cur} className="btn-3d btn-3d--white btn-3d--sm grid size-9 place-items-center rounded-full disabled:opacity-40">
               {player.playing ? <PiPauseFill className="size-5" /> : <PiPlayFill className="size-5" />}
             </button>
             <button type="button" aria-label="Next" onClick={player.next} disabled={!cur} className="text-[#b3b3b3] outline-none hover:text-white focus-visible:text-white disabled:opacity-40"><PiSkipForwardFill className="size-5" /></button>

@@ -44,14 +44,14 @@ export default function CalendarPanel() {
             <button
               type="button"
               onClick={() => setSelected(new Date())}
-              className="rounded-md px-3 py-1.5 outline-none hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-sun"
+              className="btn-3d btn-3d--glass btn-3d--sm rounded-md px-3 py-1.5"
             >
               Today
             </button>
             <button
               type="button"
               onClick={() => openApp("settings")}
-              className="flex items-center gap-1.5 rounded-md px-3 py-1.5 text-fog/70 outline-none hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-sun"
+              className="btn-3d btn-3d--glass btn-3d--sm flex items-center gap-1.5 rounded-md px-3 py-1.5"
             >
               <PiGearSixBold className="size-4" /> Settings
             </button>

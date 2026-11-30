@@ -27,7 +27,7 @@ async function ConfirmationAction({ searchParams }: { searchParams: Promise<{ to
       ) : (
         <form method="post" action="/api/newsletter/confirm" className="mt-6">
           <input type="hidden" name="token" value={token} />
-          <button type="submit" className="rounded-lg bg-sun px-6 py-3 text-sm font-semibold text-[#1a1300] hover:brightness-110">Confirm subscription</button>
+          <button type="submit" className="btn-3d rounded-lg px-6 py-3 text-sm font-semibold">Confirm subscription</button>
         </form>
       )}
     </>

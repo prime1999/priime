@@ -49,10 +49,10 @@ export default function Notes() {
   return (
     <div className="flex h-full min-h-[280px] flex-col bg-[#f4efe0] text-[#2b2616]">
       <div className="flex h-9 shrink-0 items-center gap-1 border-b border-black/10 bg-black/[0.04] px-2 text-[13px]">
-        <button type="button" onClick={download} className="rounded px-2.5 py-1 outline-none hover:bg-black/10 focus-visible:ring-2 focus-visible:ring-[#b88a14]">
+        <button type="button" onClick={download} className="btn-3d btn-3d--paper btn-3d--sm rounded px-2.5 py-1">
           Save as .txt
         </button>
-        <button type="button" onClick={() => change(site.readme)} className="rounded px-2.5 py-1 outline-none hover:bg-black/10 focus-visible:ring-2 focus-visible:ring-[#b88a14]">
+        <button type="button" onClick={() => change(site.readme)} className="btn-3d btn-3d--paper btn-3d--sm rounded px-2.5 py-1">
           Reset
         </button>
       </div>

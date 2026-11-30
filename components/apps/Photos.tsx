@@ -51,7 +51,7 @@ export default function Photos({ params }: AppProps) {
 
   const current = pictures[index];
   const arrow =
-    "absolute top-1/2 z-10 grid size-11 -translate-y-1/2 place-items-center rounded-full border border-white/20 bg-black/35 text-white backdrop-blur-md outline-none transition-colors hover:bg-black/55 focus-visible:ring-2 focus-visible:ring-sun";
+    "absolute top-1/2 z-10 grid size-11 -translate-y-1/2 place-items-center btn-3d btn-3d--glass btn-3d--sm rounded-full text-white backdrop-blur-md";
 
   return (
     <div tabIndex={0} onKeyDown={onKeyDown} className="flex h-full min-h-[360px] flex-col bg-black/25 outline-none">

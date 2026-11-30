@@ -119,10 +119,10 @@ export default function Writing({ params }: AppProps) {
             <p className="text-sm text-fog/55">{date(post.date)}, {post.type === "blog" ? "Blog" : "Article"}, {post.readingMinutes} min read</p>
             <h1 className="mt-1.5 font-display text-3xl font-semibold leading-[1.1] tracking-tight">{post.title}</h1>
             <div className="mt-4 flex gap-2 text-[13px]">
-              <a href={`/writing/${post.slug}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 rounded-md border border-white/15 px-3 py-1.5 hover:bg-white/10">
+              <a href={`/writing/${post.slug}`} target="_blank" rel="noopener noreferrer" className="btn-3d btn-3d--glass btn-3d--sm inline-flex items-center gap-1.5 rounded-md px-3 py-1.5">
                 <PiArrowSquareOutBold className="size-4" /> Full page
               </a>
-              <button type="button" onClick={copyLink} className="inline-flex items-center gap-1.5 rounded-md border border-white/15 px-3 py-1.5 hover:bg-white/10">
+              <button type="button" onClick={copyLink} className="btn-3d btn-3d--glass btn-3d--sm inline-flex items-center gap-1.5 rounded-md px-3 py-1.5">
                 {copied ? <PiCheckBold className="size-4" /> : <PiLinkBold className="size-4" />} {copied ? "Copied" : "Copy link"}
               </button>
             </div>

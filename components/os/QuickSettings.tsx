@@ -67,13 +67,13 @@ export default function QuickSettings() {
           )}
 
           <div className="mt-5 flex gap-2 border-t border-white/10 pt-4 text-[13px]">
-            <button type="button" onClick={() => openApp("settings")} className="flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-white/[0.07] py-2 hover:bg-white/12">
+            <button type="button" onClick={() => openApp("settings")} className="btn-3d btn-3d--glass btn-3d--sm flex flex-1 items-center justify-center gap-1.5 rounded-lg py-2">
               <PiGearSixBold className="size-4" /> Settings
             </button>
-            <button type="button" onClick={lock} className="flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-white/[0.07] py-2 hover:bg-white/12">
+            <button type="button" onClick={lock} className="btn-3d btn-3d--glass btn-3d--sm flex flex-1 items-center justify-center gap-1.5 rounded-lg py-2">
               <PiLockKeyBold className="size-4" /> Lock
             </button>
-            <button type="button" onClick={restart} className="flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-white/[0.07] py-2 hover:bg-white/12">
+            <button type="button" onClick={restart} className="btn-3d btn-3d--glass btn-3d--sm flex flex-1 items-center justify-center gap-1.5 rounded-lg py-2">
               <PiArrowClockwiseBold className="size-4" /> Restart
             </button>
           </div>

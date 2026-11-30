@@ -27,7 +27,7 @@ async function UnsubscribeAction({ searchParams }: { searchParams: Promise<{ tok
       ) : (
         <form method="post" action="/api/newsletter/unsubscribe" className="mt-6">
           <input type="hidden" name="token" value={token} />
-          <button type="submit" className="rounded-lg bg-sun px-6 py-3 text-sm font-semibold text-[#1a1300] hover:brightness-110">Unsubscribe me</button>
+          <button type="submit" className="btn-3d rounded-lg px-6 py-3 text-sm font-semibold">Unsubscribe me</button>
         </form>
       )}
     </>

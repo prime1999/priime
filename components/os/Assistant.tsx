@@ -376,7 +376,7 @@ export default function Assistant() {
           : site.assistant.name;
 
   const iconBtn =
-    "grid size-9 place-items-center rounded-full outline-none transition-colors hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-sun";
+    "btn-3d btn-3d--glass btn-3d--sm grid size-9 place-items-center rounded-full";
 
   return (
     <Portal>
@@ -387,7 +387,7 @@ export default function Assistant() {
             type="button"
             onClick={() => togglePanel("assistant")}
             aria-label={`${site.assistant.name} (Ctrl + J)`}
-            className="mica mica-strong pointer-events-auto flex h-9 items-center gap-2.5 rounded-full pl-2 pr-4 text-[13px] font-medium outline-none transition-transform hover:scale-[1.03] focus-visible:ring-2 focus-visible:ring-sun"
+            className="mica mica-strong btn-3d btn-3d--glass btn-3d--sm pointer-events-auto flex h-9 items-center gap-2.5 rounded-full pl-2 pr-4 text-[13px] font-medium"
           >
             <Orb status="idle" size="size-5" />
             <span className="hidden sm:inline font-nevera tracking-wide">
@@ -486,7 +486,7 @@ export default function Assistant() {
                     key={s}
                     type="button"
                     onClick={() => void ask(s)}
-                    className="rounded-full border border-white/15 px-3 py-1.5 text-xs text-fog/85 outline-none transition-colors hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-sun"
+                    className="btn-3d btn-3d--glass btn-3d--sm rounded-full px-3 py-1.5 text-xs"
                   >
                     {s}
                   </button>
@@ -513,11 +513,7 @@ export default function Assistant() {
                     ? "Speak"
                     : "Voice input isn't supported in this browser"
                 }
-                className={`grid size-11 shrink-0 place-items-center rounded-full outline-none transition-colors focus-visible:ring-2 focus-visible:ring-sun disabled:opacity-40 ${
-                  status === "listening"
-                    ? "bg-sun text-[#1a1300]"
-                    : "bg-white/12 hover:bg-white/20"
-                }`}
+                className={`btn-3d grid size-11 shrink-0 place-items-center rounded-full disabled:opacity-40 ${status === "listening" ? "" : "btn-3d--glass"}`}
               >
                 <PiMicrophoneBold className="size-5" />
               </button>
@@ -533,7 +529,7 @@ export default function Assistant() {
                 type="submit"
                 disabled={!input.trim()}
                 aria-label="Send"
-                className="grid size-11 shrink-0 place-items-center rounded-full bg-white/12 outline-none transition-colors hover:bg-white/20 focus-visible:ring-2 focus-visible:ring-sun disabled:opacity-40"
+                className="btn-3d btn-3d--glass grid size-11 shrink-0 place-items-center rounded-full disabled:opacity-40"
               >
                 <PiPaperPlaneRightBold className="size-5" />
               </button>

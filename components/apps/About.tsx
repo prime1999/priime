@@ -55,7 +55,7 @@ export default function About() {
           <button
             type="button"
             onClick={copySpecs}
-            className="inline-flex items-center gap-1.5 rounded-md border border-white/15 px-2.5 py-1 text-xs font-medium outline-none transition-colors hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-sun"
+            className="btn-3d btn-3d--glass btn-3d--sm inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium"
           >
             {copied ? <PiCheckBold className="size-3.5" /> : <PiCopyBold className="size-3.5" />}
             {copied ? "Copied" : "Copy"}
