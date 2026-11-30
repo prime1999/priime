@@ -279,6 +279,9 @@ export const site = {
         "Leading the rebuild of the core product, cutting page load time by half.",
         "Designed the billing and reporting back end used by every customer.",
         "Mentoring three developers and introduced code review guidelines.",
+        "Built the first version of the uprix result room dashboard (A 90 days accountability challenge system to help participants get real result).",
+        "Currently working on a more advanced result-room workspace to have more features and systems with millions of users",
+        "Building Xelite (An online workspace for teaching graphics design, take exams and projects and also get certified)",
       ],
     },
     {
@@ -286,7 +289,7 @@ export const site = {
       company: "Machito Gadgets",
       period: "2024 to 2024",
       place: "Lagos, Nigeria",
-      bullets: ["Worked on the ecoomerce site used by more than 1,000 people."],
+      bullets: ["Worked on the ecommerce site used by more than 1,000 people."],
     },
     {
       role: "Junior Developer",
