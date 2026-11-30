@@ -565,7 +565,7 @@ export const site = {
     whatsappNumber: "2347068280718",
     /** {name} becomes the registrant's name (second word if they gave two). */
     whatsappMessage:
-      "Hi Priime, it's {name}. I just registered for Programming in the Age of AI (December 18\u201320, 2026). Please keep me updated on WhatsApp.",
+      "Hi Priime, it's {name}. I just registered for Programming in the Age of AI (December 18\u201320, 2026). I would like to be added to the whatsapp group.",
     newsletterConsent:
       "Receive articles, insights and resources about programming, software development and engineering. Be among the first to hear about new learning opportunities from Priime. You can unsubscribe at any time.",
   },
