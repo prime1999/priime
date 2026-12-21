@@ -122,6 +122,81 @@ Newsletter signups ask for a confirmation click if you set `GMAIL_USER` and
 signups are accepted straight away. To send an issue, export confirmed subscribers from
 Supabase and use your email service, or connect one later.
 
+## 2e-2. Newsletter with morning approval
+
+Newsletters are Markdown files in `content/newsletter`, just like posts in `content/writing`:
+
+```
+---
+subject: The subject line
+preview: The grey preview text shown beside the subject in an inbox
+date: 2026-12-21         (the first morning you get the approval email)
+article: article-slug    (the post that {{article_link}} opens)
+topics: articles         (blog, articles or both: who receives it)
+---
+```
+
+How it runs:
+
+1. Every morning a GitHub Actions workflow (`.github/workflows/newsletter-morning.yml`) calls the site
+   (`/api/cron/newsletter`). The site looks for newsletters whose `date` has arrived and that you haven't approved
+   yet, and for each one emails **you** a preview with a "Review and approve" button. The workflow is set for
+   06:47 UTC, which is 07:47 in Lagos. The odd minute is deliberate: GitHub is busiest at the start of each hour
+   and often delays or drops runs then. Even with a delay it should land before 9AM.
+   Vercel's own cron in `vercel.json` (07:00 UTC) stays on as a backup. It is safe to call the site more than
+   once a day: you still get one email per morning. Delete `vercel.json` if you want GitHub Actions only.
+2. The button opens `/newsletter/approve`, a page with the full preview, how many people will get it, and two
+   buttons: **Approve and send** and **Discard**. Opening the link never sends anything by itself.
+3. When you approve, each confirmed subscriber who chose a matching topic gets their own email with their
+   own unsubscribe link. Nobody gets the same issue twice. If you don't approve, you get the same email again
+   the next morning until you approve or discard it. Nothing is sent on a morning with nothing waiting.
+4. If a send is cut short (a long list, or Gmail's daily sending limit), the next morning's job carries on from
+   where it stopped. Addresses that fail are retried up to 3 times in total.
+
+Setup, once:
+
+1. Run the two new tables at the bottom of `supabase/schema.sql` (`newsletter_issues`, `newsletter_deliveries`)
+   in the Supabase SQL editor.
+2. In Vercel > Project Settings > Environment Variables, add `CRON_SECRET` (a long random text). Optionally add
+   `NEWSLETTER_OWNER_EMAIL` if the approval email should go somewhere other than `GMAIL_USER`. Redeploy.
+3. In GitHub > your repository > Settings > Secrets and variables > Actions, add two repository secrets:
+   `CRON_SECRET` (the same value as on Vercel) and `SITE_URL` (your live address, for example
+   `https://priime-space.vercel.app`). Then open the Actions tab, choose "Newsletter morning check" and press
+   **Run workflow** once to test. If a newsletter is due you'll get the email within a minute.
+   GitHub's schedule is best-effort. It can run late (sometimes by an hour or more) or skip a run, and in a public
+   repository it switches scheduled workflows off after 60 days with no repository activity. Committing a new post
+   or newsletter counts as activity. If a morning is missed, press **Run workflow**.
+4. Gmail limits how many emails one account can send in a day (about 500 for a free Gmail account). Past that,
+   the rest are retried the next morning.
+
+### Resending confirmation emails
+
+People who sign up are "pending" until they confirm. To email the ones who never did:
+
+1. Run the "Confirmation reminders" block at the bottom of `supabase/schema.sql` in the Supabase SQL editor (once).
+2. GitHub > Actions > **Resend newsletter confirmations** > Run workflow. Leave **dry run** ticked the first time:
+   it only counts who would be emailed. Then run it again with dry run unticked.
+3. Each person gets at most 3 confirmation emails in total, at least 3 days apart, so nobody is pestered. People
+   who confirmed or unsubscribed are never emailed. The log shows counts only, never email addresses.
+4. The same Gmail daily limit applies as for newsletters (about 500 a day for a free account). Use the **limit**
+   box to send in batches, and run it again later for the rest.
+5. **Weekly automatic run.** The workflow also runs every Tuesday at 09:13 Lagos time (08:13 UTC), sending up to 100
+   reminders. It is switched off until you add a repository variable: GitHub > Settings > Secrets and variables >
+   Actions > Variables > New repository variable, name `AUTO_RESEND`, value `true`. Do a manual run first so you
+   know who it will email. Delete the variable to switch it off again. Because of the 3-email cap and the 3-day
+   gap, a weekly run sends each unconfirmed person a reminder, then another a week later, then stops.
+
+The email itself now says plainly that the button opens a page where you press **Confirm subscription**, and that page
+says the same. Many people stop after the first click, so the wording matters. A person who is still pending keeps the
+same link if they sign up again, so an older email's link keeps working.
+
+## 2e-3. Article links that open as a sheet
+
+`/read/post-name` opens the desktop with that post sliding up from the bottom in its own sheet, covering about
+80% of the screen. Close it with the X, Esc, a tap outside it, or a swipe down on the handle. A small pill
+brings it back. This is the link the newsletter uses. The plain page at `/writing/post-name` still exists and
+is the address search engines use.
+
 ## 2f. Webinar registration (/webinar)
 
 Share `https://your-site/webinar`. It opens the desktop with the **Webinar** window

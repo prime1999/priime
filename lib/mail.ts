@@ -26,8 +26,22 @@ function getTransporter() {
   return transporter;
 }
 
-export async function sendMail(to: string, subject: string, html: string, text: string) {
-  if (!mailConfigured()) return false;
+export interface SendOptions {
+  /** Extra headers, such as List-Unsubscribe. */
+  headers?: Record<string, string>;
+  /** Reply-To address. */
+  replyTo?: string;
+}
+
+/** Like sendMail, but says why it failed. Used where a failure has to be recorded. */
+export async function sendMailResult(
+  to: string,
+  subject: string,
+  html: string,
+  text: string,
+  options: SendOptions = {},
+): Promise<{ ok: true } | { ok: false; error: string }> {
+  if (!mailConfigured()) return { ok: false, error: "mail_not_configured" };
   try {
     await getTransporter().sendMail({
       from: { name: process.env.MAIL_FROM_NAME || "Priime", address: process.env.GMAIL_USER as string },
@@ -35,11 +49,18 @@ export async function sendMail(to: string, subject: string, html: string, text: 
       subject,
       html,
       text,
+      ...(options.headers ? { headers: options.headers } : {}),
+      ...(options.replyTo ? { replyTo: options.replyTo } : {}),
     });
-    return true;
+    return { ok: true };
   } catch (error) {
     // Never log the password; the message alone says what Gmail refused.
-    console.error("[mail] Gmail SMTP send failed:", error instanceof Error ? error.message : error);
-    return false;
+    const message = error instanceof Error ? error.message : String(error);
+    console.error("[mail] Gmail SMTP send failed:", message);
+    return { ok: false, error: message.slice(0, 300) };
   }
+}
+
+export async function sendMail(to: string, subject: string, html: string, text: string, options: SendOptions = {}) {
+  return (await sendMailResult(to, subject, html, text, options)).ok;
 }

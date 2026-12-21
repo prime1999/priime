@@ -51,3 +51,45 @@ alter table public.webinar_registrations enable row level security;
 --   select heard_from, count(*) from webinar_registrations group by 1 order by 2 desc;
 --   select * from notes where status = 'new' order by created_at desc;
 --   select email, topics from subscribers where status = 'confirmed';
+
+
+-- Newsletter issues (approval flow). Each file in content/newsletter becomes one row the first
+-- morning it is due. Nothing is sent to subscribers until you approve it from the email.
+create table if not exists public.newsletter_issues (
+  slug             text primary key,
+  subject          text not null,
+  status           text not null default 'pending' check (status in ('pending', 'sending', 'sent', 'discarded')),
+  approve_token    uuid not null unique default gen_random_uuid(),
+  created_at       timestamptz not null default now(),
+  last_notified_at timestamptz,
+  approved_at      timestamptz,
+  sent_at          timestamptz,
+  sent_count       int not null default 0,
+  failed_count     int not null default 0
+);
+alter table public.newsletter_issues enable row level security;
+
+-- One row per subscriber per issue. This is what stops anyone getting the same issue twice,
+-- and lets a half-finished send carry on where it stopped.
+create table if not exists public.newsletter_deliveries (
+  issue_slug    text not null references public.newsletter_issues(slug) on delete cascade,
+  subscriber_id uuid not null references public.subscribers(id) on delete cascade,
+  status        text not null default 'sending' check (status in ('sending', 'sent', 'failed')),
+  attempts      int not null default 1,
+  error         text,
+  created_at    timestamptz not null default now(),
+  updated_at    timestamptz not null default now(),
+  primary key (issue_slug, subscriber_id)
+);
+alter table public.newsletter_deliveries enable row level security;
+
+--   select slug, status, sent_count, failed_count, sent_at from newsletter_issues order by created_at desc;
+--   select s.email, d.status, d.error from newsletter_deliveries d join subscribers s on s.id = d.subscriber_id where d.issue_slug = 'your-issue' and d.status <> 'sent';
+
+-- Confirmation reminders. Run this once before using "Resend newsletter confirmations".
+-- It remembers when each person was last sent a confirmation email and how many they have had,
+-- so reminders can be spaced out and capped (3 emails in total, at least 3 days apart).
+alter table public.subscribers add column if not exists confirmation_sent_at timestamptz;
+alter table public.subscribers add column if not exists confirmation_count int not null default 0;
+
+--   select count(*) from subscribers where status = 'pending';

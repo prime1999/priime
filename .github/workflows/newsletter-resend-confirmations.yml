@@ -1,0 +1,62 @@
+name: Resend newsletter confirmations
+
+# Sends the confirmation email again to people who signed up but never confirmed.
+#
+# By hand: Actions tab > "Resend newsletter confirmations" > Run workflow. Start with dry run ticked: it
+# only counts who would be emailed. Then run it again with dry run unticked.
+#
+# Automatically: once a week, but only after you switch it on (see below). Each person still gets at most
+# 3 confirmation emails in total, at least 3 days apart, so a weekly run never pesters anyone.
+#
+# The log shows counts only, never email addresses.
+
+on:
+  schedule:
+    # Tuesdays at 08:13 UTC, which is 09:13 in Lagos. The odd minute avoids GitHub's busy start of the hour.
+    - cron: "13 8 * * 2"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Only count who would be emailed (nothing is sent)"
+        type: boolean
+        default: true
+      limit:
+        description: "Most emails to send in this run (Gmail allows roughly 500 a day, and newsletters count too)"
+        type: string
+        default: "100"
+
+concurrency:
+  group: newsletter-resend-confirmations
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  resend:
+    # The weekly run stays off until you add a repository variable named AUTO_RESEND with the value true
+    # (Settings > Secrets and variables > Actions > Variables). Do one manual run first so you know who it will email.
+    # Delete the variable to switch the weekly run off again. Manual runs always work.
+    if: github.event_name != 'schedule' || vars.AUTO_RESEND == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Ask the site to resend confirmations
+        env:
+          SITE_URL: ${{ secrets.SITE_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+          # A scheduled run has no form to fill in, so it sends for real, up to 100 a week.
+          DRY_RUN: ${{ github.event_name == 'schedule' && 'false' || inputs.dry_run }}
+          LIMIT: ${{ github.event_name == 'schedule' && '100' || inputs.limit }}
+        run: |
+          set -euo pipefail
+          if [ -z "${SITE_URL:-}" ] || [ -z "${CRON_SECRET:-}" ]; then
+            echo "Add SITE_URL and CRON_SECRET under Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+          case "${LIMIT}" in ''|*[!0-9]*) echo "Limit must be a whole number."; exit 1;; esac
+          curl --silent --show-error --fail-with-body --max-time 330 \
+            -X POST -H "Content-Type: application/json" \
+            -H "Authorization: Bearer ${CRON_SECRET}" \
+            -d "{\"dryRun\": ${DRY_RUN}, \"limit\": ${LIMIT}}" \
+            "${SITE_URL%/}/api/newsletter/resend-confirmations"
+          echo

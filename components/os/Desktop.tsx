@@ -20,18 +20,25 @@ import CalendarPanel from "./CalendarPanel";
 import OffScreen from "./OffScreen";
 import Assistant from "./Assistant";
 import { isFullscreenSupported, toggleFullscreen } from "@/lib/fullscreen";
+import type { Post } from "@/lib/writing";
+import ArticleSheet from "./ArticleSheet";
 
 /**
  * `openApp` + `skipIntro` power shareable links such as /webinar: the visitor lands on the
- * desktop (no boot, lock or password) with that app already open.
+ * desktop (no boot, lock or password) with that app already open. `article` does the same for
+ * /read/post-name: the article slides up in a sheet over the desktop.
  */
-export default function Desktop({ openApp, skipIntro = false }: { openApp?: AppId; skipIntro?: boolean } = {}) {
+export default function Desktop({
+  openApp,
+  skipIntro = false,
+  article,
+}: { openApp?: AppId; skipIntro?: boolean; article?: Post } = {}) {
   return (
     <SettingsProvider>
       <OSProvider initialPhase={skipIntro ? "desktop" : "boot"}>
         <PlayerProvider>
           <TooltipProvider delay={250}>
-            <Shell openOnArrival={openApp} />
+            <Shell openOnArrival={openApp} article={article} />
           </TooltipProvider>
         </PlayerProvider>
       </OSProvider>
@@ -39,7 +46,7 @@ export default function Desktop({ openApp, skipIntro = false }: { openApp?: AppI
   );
 }
 
-function Shell({ openOnArrival }: { openOnArrival?: AppId }) {
+function Shell({ openOnArrival, article }: { openOnArrival?: AppId; article?: Post }) {
   const { phase, openSearch, closePanel, panel, togglePanel, openApp } = useOS();
   const arrived = useRef(false);
 
@@ -95,6 +102,7 @@ function Shell({ openOnArrival }: { openOnArrival?: AppId }) {
           <QuickSettings />
           <CalendarPanel />
           <Assistant />
+          {article && phase === "desktop" && <ArticleSheet post={article} />}
         </>
       )}
 

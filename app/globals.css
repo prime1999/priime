@@ -351,3 +351,20 @@
     transition: none;
   }
 }
+
+
+/* The article sheet (/read/post-name): a real slide up from the bottom edge. The stock sheet only
+   nudges 2.5rem, so the start and end positions are set here. Outside any layer so it wins. */
+.article-sheet[data-side="bottom"] {
+  transition: translate 420ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease;
+}
+.article-sheet[data-side="bottom"][data-starting-style],
+.article-sheet[data-side="bottom"][data-ending-style] {
+  translate: 0 100%;
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .article-sheet[data-side="bottom"] {
+    transition: none;
+  }
+}
