@@ -8,8 +8,13 @@ on:
     # Times are UTC. 06:47 UTC is 07:47 in Lagos. The odd minute is on purpose: GitHub is busiest at the
     # start of each hour and often delays or drops runs then. Even with a delay this should land before 9AM.
     - cron: "47 6 * * *"
-  # Adds a "Run workflow" button in the Actions tab, for testing or if a scheduled run was missed.
+  # Adds a "Run workflow" button in the Actions tab. Use it any day, at any time.
   workflow_dispatch:
+    inputs:
+      force:
+        description: "Email me every waiting newsletter now, even if I was already emailed today or its date hasn't come yet"
+        type: boolean
+        default: false
 
 # Never run two at once.
 concurrency:
@@ -28,15 +33,18 @@ jobs:
         env:
           SITE_URL: ${{ secrets.SITE_URL }}
           CRON_SECRET: ${{ secrets.CRON_SECRET }}
+          FORCE: ${{ inputs.force }}
         run: |
           set -euo pipefail
           if [ -z "${SITE_URL:-}" ] || [ -z "${CRON_SECRET:-}" ]; then
             echo "Add SITE_URL and CRON_SECRET under Settings > Secrets and variables > Actions."
             exit 1
           fi
+          URL="${SITE_URL%/}/api/cron/newsletter"
+          if [ "${FORCE:-}" = "true" ]; then URL="${URL}?force=1"; fi
           # The site is safe to call more than once a day, so retrying is harmless.
           curl --silent --show-error --fail-with-body \
             --retry 3 --retry-delay 20 --retry-all-errors --max-time 330 \
             -H "Authorization: Bearer ${CRON_SECRET}" \
-            "${SITE_URL%/}/api/cron/newsletter"
+            "${URL}"
           echo

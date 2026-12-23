@@ -64,7 +64,12 @@ interface Delivery {
 
 const dayFormat = new Intl.DateTimeFormat("en-CA", { timeZone: TIME_ZONE });
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
-const escapeHtml = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const escapeHtml = (s: string) =>
+  s
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
 
 /** Today's date (YYYY-MM-DD) in Lagos, so "9AM" and "due today" mean your morning, not the server's. */
 export const todayInLagos = () => dayFormat.format(new Date());
@@ -89,7 +94,10 @@ function load(file: string): IssueFile | null {
   try {
     const { meta, body } = parse(fs.readFileSync(path.join(DIR, file), "utf8"));
     if (!meta.subject || !meta.date || !body) return null;
-    const topics = (meta.topics ?? "").split(",").map((t) => t.trim()).filter((t) => NEWSLETTER_TOPIC_IDS.includes(t));
+    const topics = (meta.topics ?? "")
+      .split(",")
+      .map((t) => t.trim())
+      .filter((t) => NEWSLETTER_TOPIC_IDS.includes(t));
     return {
       slug: file.replace(/\.md$/, ""),
       subject: meta.subject,
@@ -111,7 +119,10 @@ export function listIssueFiles(): IssueFile[] {
   } catch {
     return [];
   }
-  return files.map(load).filter((i): i is IssueFile => !!i).sort((a, b) => a.date.localeCompare(b.date));
+  return files
+    .map(load)
+    .filter((i): i is IssueFile => !!i)
+    .sort((a, b) => a.date.localeCompare(b.date));
 }
 
 export function getIssueFile(slug: string): IssueFile | null {
@@ -122,28 +133,54 @@ export function getIssueFile(slug: string): IssueFile | null {
 /* ───────────────────────────── rendering ───────────────────────────── */
 
 /** The link readers get: the article opening in its own sheet over the desktop. */
-export const articleLink = (issue: IssueFile) => (issue.article ? `${site.url}/read/${issue.article}` : site.url);
+export const articleLink = (issue: IssueFile) =>
+  issue.article ? `${site.url}/read/${issue.article}` : site.url;
 
 const fillTokens = (issue: IssueFile) =>
-  issue.body.replaceAll("{{article_link}}", articleLink(issue)).replaceAll("{{site_url}}", site.url);
+  issue.body
+    .replaceAll("{{article_link}}", articleLink(issue))
+    .replaceAll("{{site_url}}", site.url);
 
 /** Email clients ignore most stylesheets, so the styling goes inline on each element. */
 function styleHtml(html: string) {
   return html
-    .replace(/<p>/g, '<p style="margin:0 0 16px;font-size:16px;line-height:1.65;color:#1d2a30;">')
-    .replace(/<a /g, '<a style="color:#8a5a00;text-decoration:underline;font-weight:600;" ')
+    .replace(
+      /<p>/g,
+      '<p style="margin:0 0 16px;font-size:16px;line-height:1.65;color:#1d2a30;">',
+    )
+    .replace(
+      /<a /g,
+      '<a style="color:#8a5a00;text-decoration:underline;font-weight:600;" ',
+    )
     .replace(/<strong>/g, '<strong style="color:#0f1b20;">')
-    .replace(/<ul>/g, '<ul style="margin:0 0 16px;padding-left:22px;font-size:16px;line-height:1.65;color:#1d2a30;">')
-    .replace(/<ol>/g, '<ol style="margin:0 0 16px;padding-left:22px;font-size:16px;line-height:1.65;color:#1d2a30;">')
-    .replace(/<h2>/g, '<h2 style="margin:24px 0 10px;font-size:20px;line-height:1.3;color:#0f1b20;">')
-    .replace(/<hr>/g, '<hr style="border:none;border-top:1px solid #e4ddcc;margin:24px 0;">');
+    .replace(
+      /<ul>/g,
+      '<ul style="margin:0 0 16px;padding-left:22px;font-size:16px;line-height:1.65;color:#1d2a30;">',
+    )
+    .replace(
+      /<ol>/g,
+      '<ol style="margin:0 0 16px;padding-left:22px;font-size:16px;line-height:1.65;color:#1d2a30;">',
+    )
+    .replace(
+      /<h2>/g,
+      '<h2 style="margin:24px 0 10px;font-size:20px;line-height:1.3;color:#0f1b20;">',
+    )
+    .replace(
+      /<hr>/g,
+      '<hr style="border:none;border-top:1px solid #e4ddcc;margin:24px 0;">',
+    );
 }
 
 export function renderBodyHtml(issue: IssueFile) {
-  return styleHtml(marked.parse(fillTokens(issue), { async: false, gfm: true }) as string);
+  return styleHtml(
+    marked.parse(fillTokens(issue), { async: false, gfm: true }) as string,
+  );
 }
 
-export function renderEmailHtml(issue: IssueFile, opts: { unsubscribeUrl?: string } = {}) {
+export function renderEmailHtml(
+  issue: IssueFile,
+  opts: { unsubscribeUrl?: string } = {},
+) {
   const footer = opts.unsubscribeUrl
     ? `You're receiving this because you subscribed to ${escapeHtml(site.newsletter.name)}.<br><a href="${opts.unsubscribeUrl}" style="color:#6b6558;">Unsubscribe</a>`
     : `You're receiving this because you subscribed to ${escapeHtml(site.newsletter.name)}.`;
@@ -175,15 +212,32 @@ async function rows<T>(res: Response): Promise<T[]> {
   return res.ok ? ((await res.json()) as T[]) : [];
 }
 
-const ISSUE_COLUMNS = "slug,subject,status,approve_token,last_notified_at,approved_at,sent_at,sent_count,failed_count";
+const ISSUE_COLUMNS =
+  "slug,subject,status,approve_token,last_notified_at,approved_at,sent_at,sent_count,failed_count";
 
 export async function getIssueRowBySlug(slug: string) {
-  return (await rows<IssueRow>(await sb(`newsletter_issues?slug=eq.${encodeURIComponent(slug)}&select=${ISSUE_COLUMNS}`)))[0] ?? null;
+  return (
+    (
+      await rows<IssueRow>(
+        await sb(
+          `newsletter_issues?slug=eq.${encodeURIComponent(slug)}&select=${ISSUE_COLUMNS}`,
+        ),
+      )
+    )[0] ?? null
+  );
 }
 
 export async function getIssueRowByToken(token: string) {
   if (!/^[0-9a-f-]{36}$/i.test(token)) return null;
-  return (await rows<IssueRow>(await sb(`newsletter_issues?approve_token=eq.${token}&select=${ISSUE_COLUMNS}`)))[0] ?? null;
+  return (
+    (
+      await rows<IssueRow>(
+        await sb(
+          `newsletter_issues?approve_token=eq.${token}&select=${ISSUE_COLUMNS}`,
+        ),
+      )
+    )[0] ?? null
+  );
 }
 
 /** Creates the row the first time an issue is due. Safe to call again. */
@@ -237,21 +291,30 @@ export async function getProgress(slug: string) {
 }
 
 export async function discardIssue(token: string) {
-  const res = await sb(`newsletter_issues?approve_token=eq.${token}&status=eq.pending`, {
-    method: "PATCH",
-    body: JSON.stringify({ status: "discarded" }),
-    prefer: "return=representation",
-  });
+  const res = await sb(
+    `newsletter_issues?approve_token=eq.${token}&status=eq.pending`,
+    {
+      method: "PATCH",
+      body: JSON.stringify({ status: "discarded" }),
+      prefer: "return=representation",
+    },
+  );
   return (await rows<IssueRow>(res)).length > 0;
 }
 
 /** Moves a pending issue to "sending". Only one caller can win, so a double click can't send twice. */
 export async function approveIssue(token: string) {
-  const res = await sb(`newsletter_issues?approve_token=eq.${token}&status=eq.pending`, {
-    method: "PATCH",
-    body: JSON.stringify({ status: "sending", approved_at: new Date().toISOString() }),
-    prefer: "return=representation",
-  });
+  const res = await sb(
+    `newsletter_issues?approve_token=eq.${token}&status=eq.pending`,
+    {
+      method: "PATCH",
+      body: JSON.stringify({
+        status: "sending",
+        approved_at: new Date().toISOString(),
+      }),
+      prefer: "return=representation",
+    },
+  );
   return (await rows<IssueRow>(res))[0] ?? null;
 }
 
@@ -262,16 +325,28 @@ export async function approveIssue(token: string) {
  * it was already sent, or it has failed too many times. This is what keeps anyone from getting
  * the same issue twice, even if two requests run at once.
  */
-async function claimDelivery(slug: string, subscriberId: string, existing: Delivery | undefined) {
+async function claimDelivery(
+  slug: string,
+  subscriberId: string,
+  existing: Delivery | undefined,
+) {
   const where = `issue_slug=eq.${encodeURIComponent(slug)}&subscriber_id=eq.${subscriberId}`;
   const now = new Date().toISOString();
 
   if (!existing) {
-    const res = await sb("newsletter_deliveries?on_conflict=issue_slug,subscriber_id", {
-      method: "POST",
-      body: JSON.stringify({ issue_slug: slug, subscriber_id: subscriberId, status: "sending", attempts: 1 }),
-      prefer: "resolution=ignore-duplicates,return=representation",
-    });
+    const res = await sb(
+      "newsletter_deliveries?on_conflict=issue_slug,subscriber_id",
+      {
+        method: "POST",
+        body: JSON.stringify({
+          issue_slug: slug,
+          subscriber_id: subscriberId,
+          status: "sending",
+          attempts: 1,
+        }),
+        prefer: "resolution=ignore-duplicates,return=representation",
+      },
+    );
     return (await rows<unknown>(res)).length > 0;
   }
   if (existing.attempts >= MAX_ATTEMPTS) return false;
@@ -279,7 +354,12 @@ async function claimDelivery(slug: string, subscriberId: string, existing: Deliv
   if (existing.status === "failed") {
     const res = await sb(`newsletter_deliveries?${where}&status=eq.failed`, {
       method: "PATCH",
-      body: JSON.stringify({ status: "sending", attempts: existing.attempts + 1, error: null, updated_at: now }),
+      body: JSON.stringify({
+        status: "sending",
+        attempts: existing.attempts + 1,
+        error: null,
+        updated_at: now,
+      }),
       prefer: "return=representation",
     });
     return (await rows<unknown>(res)).length > 0;
@@ -287,23 +367,42 @@ async function claimDelivery(slug: string, subscriberId: string, existing: Deliv
 
   if (existing.status === "sending") {
     // A send that started long ago and never finished (the function was cut off).
-    const stale = encodeURIComponent(new Date(Date.now() - STALE_MS).toISOString());
-    const res = await sb(`newsletter_deliveries?${where}&status=eq.sending&updated_at=lt.${stale}`, {
-      method: "PATCH",
-      body: JSON.stringify({ attempts: existing.attempts + 1, updated_at: now }),
-      prefer: "return=representation",
-    });
+    const stale = encodeURIComponent(
+      new Date(Date.now() - STALE_MS).toISOString(),
+    );
+    const res = await sb(
+      `newsletter_deliveries?${where}&status=eq.sending&updated_at=lt.${stale}`,
+      {
+        method: "PATCH",
+        body: JSON.stringify({
+          attempts: existing.attempts + 1,
+          updated_at: now,
+        }),
+        prefer: "return=representation",
+      },
+    );
     return (await rows<unknown>(res)).length > 0;
   }
   return false;
 }
 
-async function finishDelivery(slug: string, subscriberId: string, result: { ok: true } | { ok: false; error: string }) {
-  await sb(`newsletter_deliveries?issue_slug=eq.${encodeURIComponent(slug)}&subscriber_id=eq.${subscriberId}`, {
-    method: "PATCH",
-    body: JSON.stringify({ status: result.ok ? "sent" : "failed", error: result.ok ? null : result.error, updated_at: new Date().toISOString() }),
-    prefer: "return=minimal",
-  });
+async function finishDelivery(
+  slug: string,
+  subscriberId: string,
+  result: { ok: true } | { ok: false; error: string },
+) {
+  await sb(
+    `newsletter_deliveries?issue_slug=eq.${encodeURIComponent(slug)}&subscriber_id=eq.${subscriberId}`,
+    {
+      method: "PATCH",
+      body: JSON.stringify({
+        status: result.ok ? "sent" : "failed",
+        error: result.ok ? null : result.error,
+        updated_at: new Date().toISOString(),
+      }),
+      prefer: "return=minimal",
+    },
+  );
 }
 
 export interface SendReport {
@@ -320,15 +419,36 @@ export interface SendReport {
  * unsubscribe link. It stops when the time budget runs out and picks up where it left off the next
  * time it is called, so a long list or a Gmail daily limit can't cause duplicates or lost emails.
  */
-export async function sendIssue(slug: string, budgetMs = 240_000): Promise<SendReport> {
+export async function sendIssue(
+  slug: string,
+  budgetMs = 240_000,
+): Promise<SendReport> {
   const file = getIssueFile(slug);
-  if (!file) return { ok: false, done: false, sent: 0, failed: 0, remaining: 0, error: "issue_file_missing" };
-  if (!mailConfigured()) return { ok: false, done: false, sent: 0, failed: 0, remaining: 0, error: "mail_not_configured" };
+  if (!file)
+    return {
+      ok: false,
+      done: false,
+      sent: 0,
+      failed: 0,
+      remaining: 0,
+      error: "issue_file_missing",
+    };
+  if (!mailConfigured())
+    return {
+      ok: false,
+      done: false,
+      sent: 0,
+      failed: 0,
+      remaining: 0,
+      error: "mail_not_configured",
+    };
 
   const started = Date.now();
   try {
     const recipients = await fetchAudience(file.topics);
-    const before = new Map((await fetchDeliveries(slug)).map((d) => [d.subscriber_id, d]));
+    const before = new Map(
+      (await fetchDeliveries(slug)).map((d) => [d.subscriber_id, d]),
+    );
 
     for (const person of recipients) {
       const existing = before.get(person.id);
@@ -348,39 +468,70 @@ export async function sendIssue(slug: string, budgetMs = 240_000): Promise<SendR
       await sleep(150);
     }
 
-    const after = new Map((await fetchDeliveries(slug)).map((d) => [d.subscriber_id, d]));
-    const sent = recipients.filter((p) => after.get(p.id)?.status === "sent").length;
+    const after = new Map(
+      (await fetchDeliveries(slug)).map((d) => [d.subscriber_id, d]),
+    );
+    const sent = recipients.filter(
+      (p) => after.get(p.id)?.status === "sent",
+    ).length;
     const failed = recipients.filter((p) => {
       const d = after.get(p.id);
       return d?.status === "failed" && d.attempts >= MAX_ATTEMPTS;
     }).length;
     const remaining = recipients.filter((p) => {
       const d = after.get(p.id);
-      return !d || d.status === "sending" || (d.status === "failed" && d.attempts < MAX_ATTEMPTS);
+      return (
+        !d ||
+        d.status === "sending" ||
+        (d.status === "failed" && d.attempts < MAX_ATTEMPTS)
+      );
     }).length;
     const done = remaining === 0;
 
-    await sb(`newsletter_issues?slug=eq.${encodeURIComponent(slug)}&status=eq.sending`, {
-      method: "PATCH",
-      body: JSON.stringify({ sent_count: sent, failed_count: failed, ...(done ? { status: "sent", sent_at: new Date().toISOString() } : {}) }),
-      prefer: "return=minimal",
-    });
+    await sb(
+      `newsletter_issues?slug=eq.${encodeURIComponent(slug)}&status=eq.sending`,
+      {
+        method: "PATCH",
+        body: JSON.stringify({
+          sent_count: sent,
+          failed_count: failed,
+          ...(done
+            ? { status: "sent", sent_at: new Date().toISOString() }
+            : {}),
+        }),
+        prefer: "return=minimal",
+      },
+    );
     return { ok: true, done, sent, failed, remaining };
   } catch (error) {
-    return { ok: false, done: false, sent: 0, failed: 0, remaining: 0, error: error instanceof Error ? error.message : "send_failed" };
+    return {
+      ok: false,
+      done: false,
+      sent: 0,
+      failed: 0,
+      remaining: 0,
+      error: error instanceof Error ? error.message : "send_failed",
+    };
   }
 }
 
 /* ───────────────────────────── the morning email ───────────────────────────── */
 
-export const ownerEmail = () => process.env.NEWSLETTER_OWNER_EMAIL || process.env.GMAIL_USER || site.email;
+export const ownerEmail = () =>
+  process.env.NEWSLETTER_OWNER_EMAIL || process.env.GMAIL_USER || site.email;
 
-export const approveUrl = (token: string) => `${site.url}/newsletter/approve?token=${token}`;
+export const approveUrl = (token: string) =>
+  `${site.url}/newsletter/approve?token=${token}`;
 
 async function notifyOwner(file: IssueFile, row: IssueRow) {
-  const audience = await fetchAudience(file.topics).then((a) => a.length).catch(() => null);
+  const audience = await fetchAudience(file.topics)
+    .then((a) => a.length)
+    .catch(() => null);
   const link = approveUrl(row.approve_token);
-  const people = audience === null ? "your confirmed subscribers" : `${audience} confirmed subscriber${audience === 1 ? "" : "s"}`;
+  const people =
+    audience === null
+      ? "your confirmed subscribers"
+      : `${audience} confirmed subscriber${audience === 1 ? "" : "s"}`;
 
   const html = `<!doctype html><html lang="en"><body style="margin:0;padding:0;background:#f3efe6;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f3efe6;padding:24px 12px;"><tr><td align="center">
@@ -399,7 +550,12 @@ ${renderBodyHtml(file)}
 
   const text = `Waiting for your approval: ${file.subject}\n\nIt will go to ${people}. Nothing is sent until you approve it.\n\nReview and approve: ${link}\n\nNot ready? Ignore this email and you'll get it again tomorrow morning.\n\n--- Preview ---\n\n${renderEmailText(file)}`;
 
-  return sendMail(ownerEmail(), `Approve newsletter: ${file.subject}`, html, text);
+  return sendMail(
+    ownerEmail(),
+    `Approve newsletter: ${file.subject}`,
+    html,
+    text,
+  );
 }
 
 /**
@@ -411,7 +567,11 @@ async function claimToday(slug: string, today: string) {
   const dayStart = new Date(`${today}T00:00:00+01:00`).toISOString();
   const res = await sb(
     `newsletter_issues?slug=eq.${encodeURIComponent(slug)}&status=eq.pending&or=(last_notified_at.is.null,last_notified_at.lt.${encodeURIComponent(dayStart)})`,
-    { method: "PATCH", body: JSON.stringify({ last_notified_at: new Date().toISOString() }), prefer: "return=representation" },
+    {
+      method: "PATCH",
+      body: JSON.stringify({ last_notified_at: new Date().toISOString() }),
+      prefer: "return=representation",
+    },
   );
   return (await rows<IssueRow>(res)).length > 0;
 }
@@ -430,31 +590,44 @@ async function releaseClaim(slug: string, previous: string | null) {
  * issue that is due and still waiting for approval (once a day, until you approve or discard it), then
  * carries on with any send that was cut short. Safe to trigger more than once a day.
  */
-export async function runMorningCheck() {
+export async function runMorningCheck(options: { force?: boolean } = {}) {
+  // force: email me every waiting newsletter now, even if I was already emailed today or its date hasn't come yet.
+  // It only sends the approval request to you. Subscribers still get nothing until you approve.
+  const force = options.force === true;
   const today = todayInLagos();
   const notified: string[] = [];
   const alreadyToday: string[] = [];
   const failed: string[] = [];
 
   for (const file of listIssueFiles()) {
-    if (file.date > today) continue;
+    if (!force && file.date > today) continue;
     const row = await ensureIssueRow(file);
     if (!row || row.status !== "pending") continue;
-    if (!(await claimToday(file.slug, today))) {
+    if (!force && !(await claimToday(file.slug, today))) {
       alreadyToday.push(file.slug);
       continue;
     }
     if (await notifyOwner(file, row)) {
+      if (force) {
+        await sb(`newsletter_issues?slug=eq.${encodeURIComponent(file.slug)}`, {
+          method: "PATCH",
+          body: JSON.stringify({ last_notified_at: new Date().toISOString() }),
+          prefer: "return=minimal",
+        });
+      }
       notified.push(file.slug);
     } else {
-      await releaseClaim(file.slug, row.last_notified_at);
+      if (!force) await releaseClaim(file.slug, row.last_notified_at);
       failed.push(file.slug);
     }
   }
 
-  const sending = await rows<{ slug: string }>(await sb("newsletter_issues?status=eq.sending&select=slug"));
+  const sending = await rows<{ slug: string }>(
+    await sb("newsletter_issues?status=eq.sending&select=slug"),
+  );
   const resumed: { slug: string; report: SendReport }[] = [];
-  for (const { slug } of sending) resumed.push({ slug, report: await sendIssue(slug) });
+  for (const { slug } of sending)
+    resumed.push({ slug, report: await sendIssue(slug) });
 
-  return { today, notified, alreadyToday, failed, resumed };
+  return { today, forced: force, notified, alreadyToday, failed, resumed };
 }
