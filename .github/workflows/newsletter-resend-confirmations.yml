@@ -1,29 +1,42 @@
+
 name: Resend newsletter confirmations
 
-# Sends the confirmation email again to people who signed up but never confirmed.
+# Manually resend confirmation emails whenever needed.
 #
-# By hand: Actions tab > "Resend newsletter confirmations" > Run workflow. Start with dry run ticked: it
-# only counts who would be emailed. Then run it again with dry run unticked.
+# Manual:
+# - dry_run defaults to false, so emails are actually sent.
+# - force can bypass the 3-day waiting period.
+# - The maximum confirmation email count is always enforced.
 #
-# Automatically: once a week, but only after you switch it on (see below). Each person still gets at most
-# 3 confirmation emails in total, at least 3 days apart, so a weekly run never pesters anyone.
-#
-# The log shows counts only, never email addresses.
+# Automatic:
+# - Runs every Tuesday at 08:13 UTC (09:13 Lagos).
+# - Only runs when AUTO_RESEND=true.
+# - Enforces the 3-day waiting period.
+# - Sends up to 100 emails per run.
 
 on:
   schedule:
-    # Tuesdays at 08:13 UTC, which is 09:13 in Lagos. The odd minute avoids GitHub's busy start of the hour.
     - cron: "13 8 * * 2"
+
   workflow_dispatch:
     inputs:
       dry_run:
         description: "Only count who would be emailed (nothing is sent)"
         type: boolean
-        default: true
+        default: false
+        required: true
+
+      force:
+        description: "Ignore the 3-day waiting period (maximum email count still applies)"
+        type: boolean
+        default: false
+        required: true
+
       limit:
-        description: "Most emails to send in this run (Gmail allows roughly 500 a day, and newsletters count too)"
+        description: "Maximum emails to send in this run"
         type: string
         default: "100"
+        required: true
 
 concurrency:
   group: newsletter-resend-confirmations
@@ -33,30 +46,60 @@ permissions: {}
 
 jobs:
   resend:
-    # The weekly run stays off until you add a repository variable named AUTO_RESEND with the value true
-    # (Settings > Secrets and variables > Actions > Variables). Do one manual run first so you know who it will email.
-    # Delete the variable to switch the weekly run off again. Manual runs always work.
+    # Scheduled runs stay disabled until AUTO_RESEND=true.
+    # Manual runs always work.
     if: github.event_name != 'schedule' || vars.AUTO_RESEND == 'true'
+
     runs-on: ubuntu-latest
     timeout-minutes: 10
+
     steps:
       - name: Ask the site to resend confirmations
         env:
           SITE_URL: ${{ secrets.SITE_URL }}
           CRON_SECRET: ${{ secrets.CRON_SECRET }}
-          # A scheduled run has no form to fill in, so it sends for real, up to 100 a week.
+
+          # Scheduled runs always send without force.
           DRY_RUN: ${{ github.event_name == 'schedule' && 'false' || inputs.dry_run }}
+          FORCE: ${{ github.event_name == 'workflow_dispatch' && inputs.force || false }}
           LIMIT: ${{ github.event_name == 'schedule' && '100' || inputs.limit }}
+
         run: |
           set -euo pipefail
+
           if [ -z "${SITE_URL:-}" ] || [ -z "${CRON_SECRET:-}" ]; then
             echo "Add SITE_URL and CRON_SECRET under Settings > Secrets and variables > Actions."
             exit 1
           fi
-          case "${LIMIT}" in ''|*[!0-9]*) echo "Limit must be a whole number."; exit 1;; esac
+
+          case "${LIMIT}" in
+            ''|*[!0-9]*)
+              echo "Limit must be a whole number."
+              exit 1
+              ;;
+          esac
+
+          case "${DRY_RUN}" in
+            true|false) ;;
+            *)
+              echo "Invalid dry_run value."
+              exit 1
+              ;;
+          esac
+
+          case "${FORCE}" in
+            true|false) ;;
+            *)
+              echo "Invalid force value."
+              exit 1
+              ;;
+          esac
+
           curl --silent --show-error --fail-with-body --max-time 330 \
-            -X POST -H "Content-Type: application/json" \
+            -X POST \
+            -H "Content-Type: application/json" \
             -H "Authorization: Bearer ${CRON_SECRET}" \
-            -d "{\"dryRun\": ${DRY_RUN}, \"limit\": ${LIMIT}}" \
+            -d "{\"dryRun\": ${DRY_RUN}, \"limit\": ${LIMIT}, \"force\": ${FORCE}}" \
             "${SITE_URL%/}/api/newsletter/resend-confirmations"
+
           echo

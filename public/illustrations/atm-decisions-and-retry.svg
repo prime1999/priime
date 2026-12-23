@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 612" role="img" aria-labelledby="t d">
+<title id="t">The ATM's decisions and its retry loop</title>
+<desc id="d">A flowchart. The customer enters a PIN. If the PIN is wrong and tries remain, they try again. If no tries remain the card is blocked. If the PIN is right, the system asks if there is enough money in the account; if not, it refuses. If yes, it asks whether the ATM has enough cash; if not, it refuses. If yes, it dispenses the cash and records it.</desc>
+<defs>
+  <!-- a gentle wobble on the lines so it looks hand-drawn; the text is kept out of it so it stays readable -->
+  <filter id="rough" x="-4%" y="-4%" width="108%" height="108%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.028" numOctaves="2" seed="7" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="3.4" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <style>
+    text { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; fill: #e4eef0; }
+    .c { text-anchor: middle; }
+  </style>
+</defs>
+<rect width="600" height="612" rx="18" fill="#0d1d23"/>
+<g filter="url(#rough)">
+<rect x="80" y="18" width="220" height="50" rx="12" fill="rgba(228,238,240,0.07)" stroke="#f2b632" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="190" y1="68" x2="190.0" y2="92.0" stroke="#cfe0e4" stroke-width="2.4" stroke-linecap="round"/><polygon points="190,100 183.5,89.0 196.5,89.0" fill="#cfe0e4" stroke="#cfe0e4" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="190,100 308,150 190,200 72,150" fill="rgba(228,238,240,0.07)" stroke="#cfe0e4" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="190" y1="200" x2="190.0" y2="247.0" stroke="#7bd8a6" stroke-width="2.4" stroke-linecap="round"/><polygon points="190,255 183.5,244.0 196.5,244.0" fill="#7bd8a6" stroke="#7bd8a6" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="190,255 308,305 190,355 72,305" fill="rgba(228,238,240,0.07)" stroke="#cfe0e4" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="190" y1="355" x2="190.0" y2="382.0" stroke="#7bd8a6" stroke-width="2.4" stroke-linecap="round"/><polygon points="190,390 183.5,379.0 196.5,379.0" fill="#7bd8a6" stroke="#7bd8a6" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="190,390 308,440 190,490 72,440" fill="rgba(228,238,240,0.07)" stroke="#cfe0e4" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="190" y1="490" x2="190.0" y2="517.0" stroke="#7bd8a6" stroke-width="2.4" stroke-linecap="round"/><polygon points="190,525 183.5,514.0 196.5,514.0" fill="#7bd8a6" stroke="#7bd8a6" stroke-width="1" stroke-linejoin="round"/>
+<rect x="80" y="525" width="220" height="64" rx="12" fill="rgba(228,238,240,0.07)" stroke="#f2b632" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="308" y1="150" x2="364.0" y2="150.0" stroke="#ff9486" stroke-width="2.4" stroke-linecap="round"/><polygon points="372,150 361.0,156.5 361.0,143.5" fill="#ff9486" stroke="#ff9486" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="472,100 572,150 472,200 372,150" fill="rgba(228,238,240,0.07)" stroke="#cfe0e4" stroke-width="2.4" stroke-linejoin="round"/>
+<polyline points="472,100 472,43 310.0,43.0" fill="none" stroke="#7bd8a6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><polygon points="302,43 313.0,36.5 313.0,49.5" fill="#7bd8a6" stroke="#7bd8a6" stroke-width="1" stroke-linejoin="round"/>
+<line x1="472" y1="200" x2="472.0" y2="216.0" stroke="#ff9486" stroke-width="2.4" stroke-linecap="round"/><polygon points="472,224 465.5,213.0 478.5,213.0" fill="#ff9486" stroke="#ff9486" stroke-width="1" stroke-linejoin="round"/>
+<rect x="385" y="224" width="170" height="42" rx="12" fill="rgba(228,238,240,0.07)" stroke="#ff9486" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="308" y1="305" x2="377.0" y2="305.0" stroke="#ff9486" stroke-width="2.4" stroke-linecap="round"/><polygon points="385,305 374.0,311.5 374.0,298.5" fill="#ff9486" stroke="#ff9486" stroke-width="1" stroke-linejoin="round"/>
+<rect x="385" y="279" width="170" height="52" rx="12" fill="rgba(228,238,240,0.07)" stroke="#ff9486" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="308" y1="440" x2="377.0" y2="440.0" stroke="#ff9486" stroke-width="2.4" stroke-linecap="round"/><polygon points="385,440 374.0,446.5 374.0,433.5" fill="#ff9486" stroke="#ff9486" stroke-width="1" stroke-linejoin="round"/>
+<rect x="385" y="414" width="170" height="52" rx="12" fill="rgba(228,238,240,0.07)" stroke="#ff9486" stroke-width="2.4" stroke-linejoin="round"/>
+</g>
+<text x="190" y="49" font-size="17" font-weight="600" class="c">Customer enters PIN</text><text x="190" y="156" font-size="19" font-weight="600" class="c">PIN correct?</text><text x="190" y="299" font-size="17" font-weight="600" class="c">Enough money</text><text x="190" y="321" font-size="17" font-weight="600" class="c">in the account?</text><text x="190" y="434" font-size="17" font-weight="600" class="c">Does the ATM</text><text x="190" y="456" font-size="17" font-weight="600" class="c">have enough cash?</text><text x="190" y="551" font-size="18" font-weight="700" class="c">Dispense the cash</text><text x="190" y="573" font-size="18" font-weight="700" class="c">and record it</text><text x="472" y="156" font-size="19" font-weight="600" class="c">Tries left?</text><text x="470" y="251" font-size="18" font-weight="600" class="c">Card is blocked</text><text x="470" y="303" font-size="18" font-weight="600" class="c">Refuse: not</text><text x="470" y="325" font-size="18" font-weight="600" class="c">enough money</text><text x="470" y="438" font-size="18" font-weight="600" class="c">Refuse: ATM is</text><text x="470" y="460" font-size="18" font-weight="600" class="c">out of cash</text><text x="210" y="233" font-size="16" font-weight="700" fill="#7bd8a6">Yes</text><text x="210" y="380" font-size="16" font-weight="700" fill="#7bd8a6">Yes</text><text x="210" y="513" font-size="16" font-weight="700" fill="#7bd8a6">Yes</text><text x="334" y="140" font-size="16" font-weight="700" fill="#ff9486" class="c">No</text><text x="335" y="293" font-size="16" font-weight="700" fill="#ff9486" class="c">No</text><text x="335" y="428" font-size="16" font-weight="700" fill="#ff9486" class="c">No</text><text x="492" y="218" font-size="16" font-weight="700" fill="#ff9486">No</text><text x="388" y="33" font-size="16" font-weight="700" fill="#7bd8a6" class="c">Yes: try again</text><text x="300" y="598" font-size="1" font-weight="500" class="c"></text></svg>

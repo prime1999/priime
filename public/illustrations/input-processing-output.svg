@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 270" role="img" aria-labelledby="t d">
+<title id="t">Input, processing, output</title>
+<desc id="d">Three boxes joined by arrows. Input: a username and password. Processing: check the details are valid. Output: logged in, or an error message.</desc>
+<defs>
+  <!-- a gentle wobble on the lines so it looks hand-drawn; the text is kept out of it so it stays readable -->
+  <filter id="rough" x="-4%" y="-4%" width="108%" height="108%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.028" numOctaves="2" seed="7" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="3.4" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <style>
+    text { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; fill: #e4eef0; }
+    .c { text-anchor: middle; }
+  </style>
+</defs>
+<rect width="640" height="270" rx="18" fill="#0d1d23"/>
+<g filter="url(#rough)">
+<rect x="28" y="70" width="170" height="128" rx="12" fill="rgba(228,238,240,0.07)" stroke="#cfe0e4" stroke-width="2.4" stroke-linejoin="round"/>
+<rect x="235" y="70" width="170" height="128" rx="12" fill="rgba(228,238,240,0.07)" stroke="#f2b632" stroke-width="2.4" stroke-linejoin="round"/>
+<rect x="442" y="70" width="170" height="128" rx="12" fill="rgba(228,238,240,0.07)" stroke="#cfe0e4" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="200" y1="134" x2="225.0" y2="134.0" stroke="#cfe0e4" stroke-width="2.4" stroke-linecap="round"/><polygon points="233,134 222.0,140.5 222.0,127.5" fill="#cfe0e4" stroke="#cfe0e4" stroke-width="1" stroke-linejoin="round"/>
+<line x1="407" y1="134" x2="432.0" y2="134.0" stroke="#cfe0e4" stroke-width="2.4" stroke-linecap="round"/><polygon points="440,134 429.0,140.5 429.0,127.5" fill="#cfe0e4" stroke="#cfe0e4" stroke-width="1" stroke-linejoin="round"/>
+<path d="M 214 56 Q 320 64 426 54" fill="none" stroke="#f2b632" stroke-width="2.4" stroke-linecap="round"/>
+</g>
+<text x="320" y="40" font-size="22" font-weight="700" class="c">One login, in three parts</text><text x="113" y="106" font-size="17" font-weight="800" fill="#f2b632" class="c" letter-spacing="2">INPUT</text><text x="113" y="146" font-size="19" font-weight="500" class="c">Username and</text><text x="113" y="172" font-size="19" font-weight="500" class="c">password</text><text x="320" y="106" font-size="17" font-weight="800" fill="#f2b632" class="c" letter-spacing="2">PROCESSING</text><text x="320" y="146" font-size="19" font-weight="500" class="c">Check the details</text><text x="320" y="172" font-size="19" font-weight="500" class="c">are valid</text><text x="527" y="106" font-size="17" font-weight="800" fill="#f2b632" class="c" letter-spacing="2">OUTPUT</text><text x="527" y="146" font-size="19" font-weight="500" class="c">Logged in, or</text><text x="527" y="172" font-size="19" font-weight="500" class="c">an error message</text><text x="113" y="236" font-size="16" font-weight="500" fill="#9fb4b9" class="c">what goes in</text><text x="320" y="236" font-size="16" font-weight="500" fill="#9fb4b9" class="c">what the program does</text><text x="527" y="236" font-size="16" font-weight="500" fill="#9fb4b9" class="c">what comes out</text></svg>

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 570" role="img" aria-labelledby="t d">
+<title id="t">An ATM withdrawal, step by step</title>
+<desc id="d">A sketch of an ATM with seven numbered parts: 1 insert card, 2 enter PIN, 3 enter the amount, 4 the system checks the balance, 5 the system checks the ATM cash and rules, 6 the withdrawal is approved and the account updated, 7 cash is dispensed with a confirmation.</desc>
+<defs>
+  <!-- a gentle wobble on the lines so it looks hand-drawn; the text is kept out of it so it stays readable -->
+  <filter id="rough" x="-4%" y="-4%" width="108%" height="108%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.028" numOctaves="2" seed="7" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="3.4" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <style>
+    text { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; fill: #e4eef0; }
+    .c { text-anchor: middle; }
+  </style>
+</defs>
+<rect width="560" height="570" rx="18" fill="#0d1d23"/>
+<g filter="url(#rough)">
+<rect x="150" y="24" width="260" height="250" rx="18" fill="rgba(228,238,240,0.07)" stroke="#cfe0e4" stroke-width="2.6" stroke-linejoin="round"/>
+<rect x="176" y="44" width="208" height="84" rx="8" fill="rgba(228,238,240,0.07)" stroke="#f2b632" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="192" y1="70" x2="300" y2="70" stroke="#9fb4b9" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="192" y1="90" x2="340" y2="90" stroke="#9fb4b9" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="192" y1="108" x2="270" y2="108" stroke="#9fb4b9" stroke-width="2.2" stroke-linecap="round"/>
+<rect x="184" y="146" width="24" height="19" rx="4" fill="rgba(228,238,240,0.07)" stroke="#cfe0e4" stroke-width="2" stroke-linejoin="round"/>
+<rect x="214" y="146" width="24" height="19" rx="4" fill="rgba(228,238,240,0.07)" stroke="#cfe0e4" stroke-width="2" stroke-linejoin="round"/>
+<rect x="244" y="146" width="24" height="19" rx="4" fill="rgba(228,238,240,0.07)" stroke="#cfe0e4" stroke-width="2" stroke-linejoin="round"/>
+<rect x="184" y="172" width="24" height="19" rx="4" fill="rgba(228,238,240,0.07)" stroke="#cfe0e4" stroke-width="2" stroke-linejoin="round"/>
+<rect x="214" y="172" width="24" height="19" rx="4" fill="rgba(228,238,240,0.07)" stroke="#cfe0e4" stroke-width="2" stroke-linejoin="round"/>
+<rect x="244" y="172" width="24" height="19" rx="4" fill="rgba(228,238,240,0.07)" stroke="#cfe0e4" stroke-width="2" stroke-linejoin="round"/>
+<rect x="184" y="198" width="24" height="19" rx="4" fill="rgba(228,238,240,0.07)" stroke="#cfe0e4" stroke-width="2" stroke-linejoin="round"/>
+<rect x="214" y="198" width="24" height="19" rx="4" fill="rgba(228,238,240,0.07)" stroke="#cfe0e4" stroke-width="2" stroke-linejoin="round"/>
+<rect x="244" y="198" width="24" height="19" rx="4" fill="rgba(228,238,240,0.07)" stroke="#cfe0e4" stroke-width="2" stroke-linejoin="round"/>
+<rect x="298" y="150" width="86" height="12" rx="5" fill="rgba(228,238,240,0.07)" stroke="#cfe0e4" stroke-width="2.2" stroke-linejoin="round"/>
+<rect x="316" y="132" width="52" height="30" rx="4" transform="rotate(-8 342 147)" fill="rgba(242,182,50,0.18)" stroke="#f2b632" stroke-width="2.2"/>
+<rect x="186" y="232" width="188" height="18" rx="6" fill="rgba(228,238,240,0.07)" stroke="#cfe0e4" stroke-width="2.4" stroke-linejoin="round"/>
+<rect x="206" y="226" width="64" height="22" rx="3" transform="rotate(2 238 237)" fill="rgba(123,216,166,0.18)" stroke="#7bd8a6" stroke-width="2.2"/>
+<rect x="282" y="228" width="64" height="22" rx="3" transform="rotate(-3 314 239)" fill="rgba(123,216,166,0.18)" stroke="#7bd8a6" stroke-width="2.2"/>
+<rect x="176" y="274" width="208" height="20" rx="6" fill="rgba(228,238,240,0.07)" stroke="#cfe0e4" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="104" y1="86" x2="176" y2="86" stroke="#9fb4b9" stroke-width="1.8" stroke-dasharray="5 5" stroke-linecap="round"/>
+<line x1="104" y1="160" x2="182" y2="160" stroke="#9fb4b9" stroke-width="1.8" stroke-dasharray="5 5" stroke-linecap="round"/>
+<line x1="104" y1="214" x2="182" y2="190" stroke="#9fb4b9" stroke-width="1.8" stroke-dasharray="5 5" stroke-linecap="round"/>
+<line x1="456" y1="170" x2="386" y2="157" stroke="#9fb4b9" stroke-width="1.8" stroke-dasharray="5 5" stroke-linecap="round"/>
+<line x1="456" y1="52" x2="410" y2="56" stroke="#9fb4b9" stroke-width="1.8" stroke-dasharray="5 5" stroke-linecap="round"/>
+<line x1="456" y1="96" x2="410" y2="100" stroke="#9fb4b9" stroke-width="1.8" stroke-dasharray="5 5" stroke-linecap="round"/>
+<line x1="456" y1="240" x2="376" y2="240" stroke="#9fb4b9" stroke-width="1.8" stroke-dasharray="5 5" stroke-linecap="round"/>
+</g>
+<circle cx="88" cy="86" r="15" fill="#f2b632" stroke="#f2b632" stroke-width="2"/><text x="88" y="92" font-size="17" font-weight="800" fill="#1a1300" class="c">4</text><circle cx="88" cy="160" r="15" fill="#f2b632" stroke="#f2b632" stroke-width="2"/><text x="88" y="166" font-size="17" font-weight="800" fill="#1a1300" class="c">2</text><circle cx="88" cy="214" r="15" fill="#f2b632" stroke="#f2b632" stroke-width="2"/><text x="88" y="220" font-size="17" font-weight="800" fill="#1a1300" class="c">3</text><circle cx="472" cy="170" r="15" fill="#f2b632" stroke="#f2b632" stroke-width="2"/><text x="472" y="176" font-size="17" font-weight="800" fill="#1a1300" class="c">1</text><circle cx="472" cy="52" r="15" fill="#f2b632" stroke="#f2b632" stroke-width="2"/><text x="472" y="58" font-size="17" font-weight="800" fill="#1a1300" class="c">5</text><circle cx="472" cy="96" r="15" fill="#f2b632" stroke="#f2b632" stroke-width="2"/><text x="472" y="102" font-size="17" font-weight="800" fill="#1a1300" class="c">6</text><circle cx="472" cy="240" r="15" fill="#f2b632" stroke="#f2b632" stroke-width="2"/><text x="472" y="246" font-size="17" font-weight="800" fill="#1a1300" class="c">7</text><text x="88" y="118" font-size="14" font-weight="500" fill="#9fb4b9" class="c">screen</text><text x="88" y="192" font-size="14" font-weight="500" fill="#9fb4b9" class="c">keypad</text><text x="472" y="128" font-size="13" font-weight="500" fill="#9fb4b9" class="c">inside the machine</text><text x="472" y="202" font-size="14" font-weight="500" fill="#9fb4b9" class="c">card slot</text><text x="472" y="272" font-size="14" font-weight="500" fill="#9fb4b9" class="c">cash slot</text><circle cx="42" cy="338" r="12.5" fill="none" stroke="#f2b632" stroke-width="2"/><text x="42" y="343.5" font-size="15" font-weight="800" fill="#f2b632" class="c">1</text><text x="70" y="344" font-size="19" font-weight="500">Insert the card</text><circle cx="42" cy="370" r="12.5" fill="none" stroke="#f2b632" stroke-width="2"/><text x="42" y="375.5" font-size="15" font-weight="800" fill="#f2b632" class="c">2</text><text x="70" y="376" font-size="19" font-weight="500">Enter the PIN, and the system checks it</text><circle cx="42" cy="402" r="12.5" fill="none" stroke="#f2b632" stroke-width="2"/><text x="42" y="407.5" font-size="15" font-weight="800" fill="#f2b632" class="c">3</text><text x="70" y="408" font-size="19" font-weight="500">Enter the amount</text><circle cx="42" cy="434" r="12.5" fill="none" stroke="#f2b632" stroke-width="2"/><text x="42" y="439.5" font-size="15" font-weight="800" fill="#f2b632" class="c">4</text><text x="70" y="440" font-size="19" font-weight="500">The system checks the balance</text><circle cx="42" cy="466" r="12.5" fill="none" stroke="#f2b632" stroke-width="2"/><text x="42" y="471.5" font-size="15" font-weight="800" fill="#f2b632" class="c">5</text><text x="70" y="472" font-size="19" font-weight="500">The system checks the ATM's cash and rules</text><circle cx="42" cy="498" r="12.5" fill="none" stroke="#f2b632" stroke-width="2"/><text x="42" y="503.5" font-size="15" font-weight="800" fill="#f2b632" class="c">6</text><text x="70" y="504" font-size="19" font-weight="500">The withdrawal is approved, the account updated</text><circle cx="42" cy="530" r="12.5" fill="none" stroke="#f2b632" stroke-width="2"/><text x="42" y="535.5" font-size="15" font-weight="800" fill="#f2b632" class="c">7</text><text x="70" y="536" font-size="19" font-weight="500">Cash is dispensed, confirmation given</text></svg>

@@ -6,23 +6,29 @@ article: is-programming-still-worth-learning-in-the-age-of-ai
 topics: articles
 ---
 
-Hi there,
+Quick question: if AI can write code in seconds, is it still worth learning how to program?
 
-On Day 1 of Programming in the Age of AI, a webinar series organised by Priime, we started with a question many people are asking: with AI able to write code, is it still worth learning to program?
+I keep hearing that one lately. Maybe you've asked yourself the same thing.
 
-My answer is yes. AI makes it much easier to start, but someone still has to decide what should be built, check that it works, and answer for it when it doesn't. Here are three ideas from the session.
+Hi there, I'm Priime. Today I want to share my answer, because it's what I talked about on Day 1 of my webinar series, Programming in the Age of AI, and I've just turned it into an article for you.
 
-**1. Programming is more than writing code.** It is about understanding a problem, working out a logical solution, and translating that solution into instructions a computer can follow.
+Short version: yes, it's still worth it. AI makes it much easier to start. But someone still has to decide what gets built, check that it actually works, and take responsibility when it doesn't.
 
-**2. Programming is problem-solving.** Take an ATM withdrawal. It sounds like one action, but it breaks into smaller steps. It needs decisions (what if the PIN is wrong?), repetition with limits (how many attempts?) and a plan for failure (what if the cash isn't dispensed?).
+Here are three ideas from the session.
 
-**3. Knowing code is not the same as understanding programming.** AI can generate code, but the people who understand the problem are the ones who can spot when it is wrong and guide it to something better.
+**1. Programming is more than typing code.** It's about understanding a problem, working out a logical solution, and turning that into instructions a computer can follow. The typing is the small part.
 
-**One thing to try this week:** next time an AI tool gives you code, ask it to explain the code line by line, then explain it back in your own words. If you can't, that is the part to learn next.
+**2. Programming is problem-solving.** Think about an ATM withdrawal. It sounds like one action, but it's really lots of small steps. What if the PIN is wrong? How many attempts do you get? What if the machine has run out of cash? Programmers have to think through all of that before writing a single line.
+
+**3. Knowing code isn't the same as understanding programming.** AI can write code for you, but the people who understand the problem are the ones who notice when it's wrong and can steer it somewhere better.
+
+Here's something you can try this week. Next time an AI tool gives you code, ask it to explain that code line by line, then explain it back in your own words. If you can't, that's the part to learn next.
+
+If you want the full story, with the ATM example in more detail, you can read it here:
 
 [Read the full article]({{article_link}})
 
-The series continues with how software works as a system, using everyday apps like Netflix and WhatsApp. Reply and tell me what you'd like covered next.
+The series then moves on to how software works as a system, using everyday apps like Netflix and WhatsApp. What would you like me to cover next? Just hit reply and tell me.
 
 Thanks for reading,
 
